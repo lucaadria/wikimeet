@@ -3,6 +3,8 @@ name = "wikimeet"
 version = "0.1.0"
 description = "Bacheca non profit degli eventi locali di Padova e provincia"
 readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "jinja2>=3.1",

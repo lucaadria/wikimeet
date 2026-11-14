@@ -429,3 +429,54 @@ def test_config_rejects_a_report_page_that_is_not_http(tmp_path: Path):
     )
     with pytest.raises(SiteError, match="url_segnalazioni"):
         load_config(path)
+
+
+def test_optional_footer_fragment_appears_on_every_page(tmp_path: Path):
+    contents = tmp_path / "contenuti"
+    shutil.copytree(CONFIG.parent / "contenuti", contents)
+    (contents / "piede.html").write_text(
+        '<p>Dati: <a href="https://example.org/licenza">licenza di prova</a></p>\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    output = tmp_path / "site"
+    build_site(
+        load_archive(ARCHIVE),
+        load_config(CONFIG),
+        dt.date.fromisoformat(TODAY),
+        output,
+        contents,
+    )
+    for page in (
+        "index.html",
+        "tutti/index.html",
+        "fonti/index.html",
+        "regole/index.html",
+        "chi-siamo/index.html",
+        "404.html",
+    ):
+        text = (output / page).read_text(encoding="utf-8")
+        assert '<a href="https://example.org/licenza">licenza di prova</a>' in text, page
+    assert verify_site(output) == []
+
+
+def test_eventi_json_declares_the_data_licence_when_configured(tmp_path: Path):
+    output = tmp_path / "site"
+    build_site(
+        load_archive(ARCHIVE),
+        _config_with(licenza_dati="CC-BY-SA-4.0"),
+        dt.date.fromisoformat(TODAY),
+        output,
+        CONFIG.parent / "contenuti",
+    )
+    payload = json.loads((output / "eventi.json").read_text(encoding="utf-8"))
+    assert payload["licenza"] == "CC-BY-SA-4.0"
+    assert list(payload) == ["revisione", "licenza", "voci"]
+    assert verify_site(output) == []
+
+
+def test_eventi_json_has_no_licence_key_by_default(tmp_path: Path):
+    output = tmp_path / "site"
+    _build(output)
+    payload = json.loads((output / "eventi.json").read_text(encoding="utf-8"))
+    assert list(payload) == ["revisione", "voci"]

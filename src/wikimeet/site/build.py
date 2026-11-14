@@ -274,12 +274,18 @@ def build_site(
 
     revision = last_revision(archive, oggi)
     warning = revision_warning(revision, oggi, config)
+    # Frammento facoltativo in fondo a ogni pagina (per esempio la licenza).
+    footer_fragment = contenuti_dir / "piede.html"
+    footer = (
+        Markup(footer_fragment.read_text(encoding="utf-8")) if footer_fragment.is_file() else ""
+    )
     common = {
         "config": config,
         "style": style,
         "build_date": oggi.isoformat(),
         "revision_date": revision,
         "revision_human": format_date(revision),
+        "piede": footer,
     }
     pages_with_events = bool(items)
     list_warning = warning if pages_with_events else ""
@@ -393,10 +399,10 @@ def build_site(
     _write(output / "robots.txt", "User-agent: *\nAllow: /\n")
     written.append(output / "robots.txt")
 
-    payload = {
-        "revisione": revision,
-        "voci": [_json_entry(item, fonti_nomi) for item in items],
-    }
+    payload: dict[str, Any] = {"revisione": revision}
+    if config.licenza_dati is not None:
+        payload["licenza"] = config.licenza_dati
+    payload["voci"] = [_json_entry(item, fonti_nomi) for item in items]
     _write(
         output / "eventi.json",
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",

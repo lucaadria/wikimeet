@@ -124,4 +124,14 @@ Le decisioni sotto riportano quelle proposte in `docs/PIANO.md` §3.2. Il piano 
 - **Motivo:** andare online senza pubblicare un indirizzo personale né un recapito finto. Una segnalazione su GitHub richiede un account: è un limite accettato per il prototipo, da superare con `email_contatto`.
 - **Da fare:** creare la casella dedicata e impostare `email_contatto`; scegliere le licenze di codice e dati (il piano, §8, suggerisce un parere per i dati).
 - **Alternative scartate:** pubblicare l'indirizzo personale; rimandare la pubblicazione.
-- **Aggiornamento, 2026-11-14:** Luca ha indicato il recapito `luca@lucaadria.it`: è ora `email_contatto` in `wikimeet.toml` e compare in ogni pagina. `url_segnalazioni` non è più impostato; le segnalazioni su GitHub restano possibili e sono citate nel README. Resta da decidere la licenza.
+- **Aggiornamento, 2026-11-14:** Luca ha indicato il recapito `luca@lucaadria.it`: è ora `email_contatto` in `wikimeet.toml` e compare in ogni pagina. `url_segnalazioni` non è più impostato; le segnalazioni su GitHub restano possibili e sono citate nel README. La licenza è decisa in ADR-16.
+
+## ADR-16 · Licenze: AGPL-3.0 per il codice, CC BY-SA 4.0 per dati e testi
+
+- **Data:** 2026-11-14
+- **Stato:** adottata (decisione di Luca)
+- **Decisione:** il codice è distribuito con GNU AGPL versione 3 (`AGPL-3.0-only`); archivio, dati pubblicati, testi del sito e documentazione con Creative Commons BY-SA 4.0. I testi integrali sono in `LICENSE` e `LICENSE-CC-BY-SA-4.0.txt`; ambito ed esclusioni in `LICENZE.md`. La licenza compare nel piè di pagina del sito (`contenuti/piede.html`) e in `eventi.json` (`licenza_dati` in `wikimeet.toml`).
+- **Motivo:** obiettivo 4, bene comune. L'AGPL obbliga a tenere aperte le modifiche anche quando il software è offerto solo come servizio in rete; la BY-SA consente il riuso dei dati impedendo che una versione derivata venga chiusa, e nella versione 4.0 copre anche il diritto europeo sulle banche dati.
+- **Alternative scartate:** MIT e CC BY 4.0 (riuso più facile, ma anche dentro prodotti chiusi); nessuna licenza (nessuno potrebbe riusare nulla); «versione 3 o successive» per il codice (concede di più: si può sempre allargare in seguito, non restringere).
+- **Limiti:** non è un parere legale; il piano (§8) suggeriva di chiederne uno per i dati. Una licenza aperta non si ritira per ciò che è già stato pubblicato. Finché l'autore è uno solo le versioni future possono cambiare licenza; con contributi di altri servirà il loro consenso.
+

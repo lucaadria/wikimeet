@@ -34,6 +34,8 @@ class SiteConfig(BaseModel):
     url_base: str
     email_contatto: str | None = None
     url_segnalazioni: str | None = None
+    # Identificatore SPDX della licenza dei dati pubblicati, riportato in eventi.json.
+    licenza_dati: str | None = None
     giorni_in_home: int = 14
     giorni_avviso_revisione: int = 7
     fuso: str = "Europe/Rome"

@@ -9,6 +9,8 @@ nome_sito = "WikiMeet"
 citta = "Padova"
 url_base = "https://lucaadria.github.io/wikimeet/"
 email_contatto = "luca@lucaadria.it"
+# Licenza dei dati pubblicati (identificatore SPDX), riportata in eventi.json.
+licenza_dati = "CC-BY-SA-4.0"
 giorni_in_home = 14
 giorni_avviso_revisione = 7
 fuso = "Europe/Rome"

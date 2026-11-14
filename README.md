@@ -55,4 +55,7 @@ Le regole permanenti del progetto sono in `CLAUDE.md`. Il piano è in `docs/PIAN
 
 ## Licenza
 
-Non ancora scelta (vedi `docs/decisioni.md`, ADR-15). Finché non viene indicata, codice, dati e testi restano consultabili ma non sono concessi in licenza per il riuso.
+- **Codice:** [GNU AGPL versione 3](LICENSE) (`AGPL-3.0-only`).
+- **Dati e testi:** [Creative Commons BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt) — archivio, `eventi.json`, testi del sito e documentazione. Per citare: «WikiMeet, https://lucaadria.github.io/wikimeet/, CC BY-SA 4.0».
+
+Che cosa copre ciascuna licenza, e che cosa non è coperto, è spiegato in [`LICENZE.md`](LICENZE.md).

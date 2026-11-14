@@ -71,5 +71,5 @@ Stato al 14 novembre 2026, giorno della prima pubblicazione:
 
 - I due link a una libreria privata in `docs/riferimenti/estrazione-eventi.md` sono stati sostituiti con i percorsi dei file in `docs/riferimenti/`.
 - `contenuti/regole.html` e `contenuti/chi-siamo.html` hanno un primo testo, ricavato dagli obiettivi e dalle regole del progetto: Luca deve rileggerlo.
-- Le licenze non sono ancora state scelte (ADR-15).
+- Le licenze sono state scelte lo stesso giorno: AGPL-3.0 per il codice, CC BY-SA 4.0 per dati e testi (ADR-16).
 - `docs/riferimenti/ostacoli.md` è un appunto personale: resta in locale e non è nel repository pubblico (è elencato in `.gitignore`).

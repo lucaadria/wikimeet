@@ -12,6 +12,25 @@ Il sito è una cartella di file statici pubblicata da GitHub Actions su GitHub P
 
 Le azioni sono fissate a una versione esatta: `actions/checkout@v7.0.1`, `astral-sh/setup-uv@v10.3.3`, `actions/upload-pages-artifact@v5.0.0`, `actions/deploy-pages@v5.0.1`. La versione di uv è `0.13.8`, Python `3.11`, `uv.lock` è versionato. Nei workflow non ci sono segreti.
 
+## Stato al 14 novembre 2026
+
+Repository: <https://github.com/lucaadria/wikimeet> · Sito: <https://lucaadria.github.io/wikimeet/>
+
+| Voce dell'elenco qui sotto | Stato |
+|---|---|
+| 1 Repository e primo push | fatto |
+| 2 Pages con sorgente GitHub Actions | fatto |
+| 3 Protezione di `main` | **da fare** (facoltativa finché scrive una sola persona) |
+| 4 Chi può scrivere | solo il proprietario del repository |
+| 5 Dominio | indirizzo `github.io`, HTTPS attivo |
+| 6 Notifiche dei workflow falliti | **da controllare** nelle impostazioni dell'account |
+| 7 Variabile `SITO_URL` | fatto |
+| 9 Configurazione del sito | `url_base` reale; contatto provvisorio con `url_segnalazioni` (ADR-15) |
+| §4 Copia di sicurezza presso un altro fornitore | **da fare** |
+| §6 Controllo esterno di raggiungibilità | **da fare** |
+
+Prove eseguite il 14 novembre 2026: primo push con «Verifica» e «Pubblica» riusciti; tutte le pagine pubbliche rispondono 200 e un percorso inesistente mostra la pagina 404; «Controllo» avviato a mano termina con «Nessun allarme»; ripristino da GitHub su Windows riuscito (tabella al §5). Non ancora provati: correzione di un orario fino alla pubblicazione, push con un file non valido, ritorno alla versione precedente, allarme con soglia 0 (criteri 5–7 e 9 del pacchetto 05).
+
 ## 1. Impostazioni che fa Luca
 
 1. Creare il repository su GitHub e fare il primo push di `main`.
@@ -78,6 +97,9 @@ Prove eseguite:
 |---|---|---|---|
 | 2026-11-13 | repository locale | riuscito | clone, `uv sync --frozen`, validazione e build; 8 file prodotti |
 | 2026-11-13 | repository locale, dopo le correzioni | riuscito | seconda prova; clone con `--`, validazione e build |
+| 2026-11-14 | `https://github.com/lucaadria/wikimeet.git` | riuscito | prima prova dalla copia su GitHub, eseguita su Windows 11; 8 file prodotti |
+
+Su Windows il comando è `python tools\prova_ripristino.py --sorgente <indirizzo-git> --uv (Get-Command uv).Source`.
 
 ## 6. Controllo esterno
 

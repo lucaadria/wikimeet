@@ -1,0 +1,26 @@
+schema = 1
+id = "F19"
+nome = "Progetto Giovani Padova"
+url = "https://www.progettogiovani.pd.it/"
+curatore = "Ufficio Progetto Giovani – Comune di Padova"
+copertura = "Cultura, incontri, creatività, lingue, formazione e mobilità giovanile."
+gruppo = "Associazioni, comunità e partecipazione"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Notizie e pagine evento HTML; newsletter settimanale come supporto facoltativo."
+note = "Il sito pubblica anche opportunità e bandi: selezionare gli appuntamenti effettivi. Preservare eventuali fasce d’età, priorità e registrazione richiesta."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "progettogiovani@comune.padova.it; tel. 049 8204742"
+pagina = "https://www.progettogiovani.pd.it/contatti/"
+
+[riscontro]
+titolo = "Conosci. Scegli. Lavora – incontri al Centro Altinate San Gaetano"
+url = "https://www.progettogiovani.pd.it/conosci-scegli-lavora-ciclo-di-incontri/"
+quando = "17 e 18 novembre 2026, dalle 15:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

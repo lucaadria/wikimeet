@@ -1,0 +1,23 @@
+schema = 1
+id = "concerto-di-san-martino-i2j3"
+tipo = "ufficiale"
+titolo = "Concerto di San Martino – 21ª stagione concertistica, Teatro Filarmonico"
+
+[luogo]
+nome = "Teatro Filarmonico"
+comune = "Piove di Sacco"
+
+[fonte]
+id = "F24"
+url = "https://comune.piovedisacco.pd.it/it/news/21a-stagione-concertistica-della-citta-di-piove-di-sacco"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-13"
+ora_inizio = "20:45"
+stato = "confermato"

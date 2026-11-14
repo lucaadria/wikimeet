@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="wikimeet:build" content="{{ build_date }}">
+<title>{{ page_title }} · {{ config.nome_sito }}</title>
+<style>{{ style }}</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<header class="testata">
+  <p class="marchio"><a href="{{ root }}/">{{ config.nome_sito }}</a></p>
+  <nav aria-label="Sezioni del sito">
+    <a href="{{ root }}/tutti/">Tutti gli eventi</a>
+    <a href="{{ root }}/fonti/">Fonti</a>
+  </nav>
+</header>
+<main id="contenuto">
+{% if warning %}<p class="avviso" role="status">{{ warning }}</p>{% endif %}
+<h1>{{ heading }}</h1>
+{% block contenuto %}{% endblock %}
+</main>
+<footer class="piede">
+  <p>Ultima revisione della bacheca: <time datetime="{{ revision_date }}">{{ revision_human }}</time></p>
+  <nav aria-label="Informazioni">
+    <a href="{{ root }}/fonti/">Fonti</a> ·
+    <a href="{{ root }}/regole/">Regole</a> ·
+    <a href="{{ root }}/chi-siamo/">Chi siamo</a> ·
+    <a href="{{ config.contatto_href }}">Segnala un errore</a>
+  </nav>
+</footer>
+</body>
+</html>

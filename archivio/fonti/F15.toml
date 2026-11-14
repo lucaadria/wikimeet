@@ -1,0 +1,26 @@
+schema = 1
+id = "F15"
+nome = "Barco Teatro"
+url = "https://barcoteatro.it/"
+curatore = "Barco Teatro"
+copertura = "Padova; concerti, mostre, teatro e incontri."
+gruppo = "Teatro e musica"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Calendario HTML in homepage → scheda dell’appuntamento."
+note = "Il sito contiene anche notizie e riconoscimenti: importare soltanto appuntamenti identificabili, evitando di trattare ogni elemento in homepage come un evento."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@barcoteatro.it; biglietteria@barcoteatro.it"
+pagina = "https://barcoteatro.it/"
+
+[riscontro]
+titolo = "Suite a due – Duo Valle & Vitis, Scatola sonora 2026"
+url = "https://barcoteatro.it/musica/valle-vitis-14-11-026"
+quando = "14 novembre 2026, ore 20:30"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

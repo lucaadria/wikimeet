@@ -1,0 +1,17 @@
+{% import "voce.html" as v %}
+{% for giorno in giorni %}
+<section aria-labelledby="giorno-{{ giorno.data }}">
+  <h2 id="giorno-{{ giorno.data }}"><time class="data-evento" datetime="{{ giorno.data }}">{{ giorno.titolo }}</time></h2>
+  <ul class="eventi">
+    {% for voce in giorno.voci %}{{ v.voce(voce) }}{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% if periodi %}
+<section aria-labelledby="periodi">
+  <h2 id="periodi">Mostre, rassegne e periodi</h2>
+  <ul class="eventi periodi">
+    {% for voce in periodi %}{{ v.voce(voce) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}

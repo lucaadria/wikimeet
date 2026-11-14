@@ -1,0 +1,26 @@
+schema = 1
+id = "F22"
+nome = "Monselice Turismo"
+url = "https://www.monseliceturismo.it/"
+curatore = "IAT Monselice / Comune di Monselice"
+copertura = "Monselice; eventi culturali, visite, spettacoli, tradizioni e manifestazioni."
+gruppo = "Presìdi della provincia e Colli Euganei"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Usare «Appuntamenti in città» in homepage e le singole notizie HTML; controllare anche il calendario."
+note = "La homepage e le notizie forniscono informazioni più leggibili dell’estrazione del calendario. La data di pubblicazione dell’articolo è distinta da quella dell’appuntamento."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@monseliceturismo.it; turismo@comune.monselice.padova.it"
+pagina = "https://www.monseliceturismo.it/contatti/"
+
+[riscontro]
+titolo = "Donne di quadri – Percorso tra arte e fantasia, Villa Pisani"
+url = "https://www.monseliceturismo.it/donne-di-quadri-percorso-tra-arte-e-fantasia/"
+quando = "15 novembre 2026, ore 15:30 e 17:30"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

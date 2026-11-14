@@ -1,0 +1,28 @@
+schema = 1
+id = "pigiama-party-babadam-b-side-k4l5"
+tipo = "ufficiale"
+titolo = "Pigiama party"
+categoria = "teatro"
+nota = "Compagnia Baladam B-Side."
+
+[luogo]
+nome = "Teatro Ferrari"
+indirizzo = "Via Andrea Palladio 1"
+comune = "Camposampiero"
+
+[fonte]
+id = "F25"
+url = "https://www.piccionaia.org/evento/pigiama-party-ferrari-serale/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-21"
+ora_inizio = "21:00"
+stato = "confermato"

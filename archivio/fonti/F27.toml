@@ -1,0 +1,25 @@
+schema = 1
+id = "F27"
+nome = "PadovaOggi – Eventi"
+url = "https://www.padovaoggi.it/eventi/"
+curatore = "PadovaOggi / Citynews"
+copertura = "Padova e provincia; fonte editoriale generalista per scoprire manifestazioni e organizzatori."
+gruppo = "Stampa locale e scoperta complementare"
+priorita = "P2"
+verifica = "R26"
+raccolta = "Consultazione del calendario e risalita all’organizzatore. Nessuna raccolta automatica validata: la lettura del dominio è bloccata da robots/accesso."
+note = "Inclusa esplicitamente su richiesta. La [rassegna stampa del progetto espositivo](https://www.1000facce.it/press.html) riporta il link alla scheda PadovaOggi e ne attribuisce la pubblicazione al 12 gennaio 2026; la stessa pagina conferma le date della mostra. È una prova indiretta di una pubblicazione di eventi 2026, non una lettura diretta del calendario attuale."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "Recapito redazionale da verificare sulla testata; non recuperato con sufficiente certezza in questa ricerca."
+
+[riscontro]
+titolo = "Mille facce di una città, Galleria Civica Cavour"
+url = "https://www.padovaoggi.it/eventi/mostra-mille-facce-citta-240mila-ritratti-padovani-galleria-cavour-16-gennaio-15-marzo-2026.html"
+quando = "16 gennaio – 15 marzo 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

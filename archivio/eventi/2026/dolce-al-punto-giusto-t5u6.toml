@@ -1,0 +1,27 @@
+schema = 1
+id = "dolce-al-punto-giusto-t5u6"
+tipo = "ufficiale"
+titolo = "Dolce al punto giusto! Laboratorio didattico sul pancreas tra storia e scienza"
+categoria = "laboratori"
+rassegna = "EsperiMUSME"
+
+[luogo]
+nome = "MUSME"
+comune = "Padova"
+
+[fonte]
+id = "F09"
+url = "https://www.musme.it/eventi-in-programma/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-21"
+ora_inizio = "15:00"
+stato = "confermato"

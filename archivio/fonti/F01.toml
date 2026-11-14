@@ -1,0 +1,26 @@
+schema = 1
+id = "F01"
+nome = "Padova Cultura"
+url = "https://padovacultura.padovanet.it/it/calendar"
+curatore = "Comune di Padova – Settore Cultura e Turismo"
+copertura = "Padova città; mostre, incontri, teatro, musica e rassegne."
+gruppo = "Calendari territoriali e reti di promozione"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Calendario HTML → schede dei singoli eventi; allegati PDF quando presenti."
+note = "Fonte trasversale per il primo elenco cittadino. Una rassegna può contenere appuntamenti in date e luoghi differenti: non trasformarla in un evento quotidiano."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "comunicazione.cultura@comune.padova.it"
+pagina = "https://padovacultura.padovanet.it/it/content/informazioni-e-contatti"
+
+[riscontro]
+titolo = "Novembre Patavino 2026"
+url = "https://padovacultura.padovanet.it/it/attivita-culturali/novembre-patavino-2026"
+quando = "5 novembre – 4 dicembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

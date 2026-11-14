@@ -1,0 +1,26 @@
+schema = 1
+id = "F09"
+nome = "MUSME – Museo di Storia della Medicina"
+url = "https://www.musme.it/eventi-in-programma/"
+curatore = "MUSME"
+copertura = "Padova; divulgazione, laboratori, visite e attività per bambini e famiglie."
+gruppo = "Università, biblioteche e divulgazione"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Programma HTML per giorno → scheda dell’attività e biglietteria ufficiale."
+note = "Registrare fascia d’età e prenotazione quando presenti. Più turni nella stessa giornata vanno conservati separatamente."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@musme.it; tel. 049 658767"
+pagina = "https://www.musme.it/vieni/"
+
+[riscontro]
+titolo = "Dolce al punto giusto! – laboratorio EsperiMUSME"
+url = "https://www.musme.it/eventi-in-programma/"
+quando = "21 novembre 2026, ore 15:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

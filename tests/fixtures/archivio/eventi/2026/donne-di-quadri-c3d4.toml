@@ -1,0 +1,31 @@
+schema = 1
+id = "donne-di-quadri-c3d4"
+tipo = "ufficiale"
+titolo = "Donne di quadri – Percorso tra arte e fantasia"
+
+[luogo]
+nome = "Villa Pisani"
+comune = "Monselice"
+
+[fonte]
+id = "F22"
+url = "https://www.monseliceturismo.it/donne-di-quadri-percorso-tra-arte-e-fantasia/"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "approvato"
+da = "prova"
+il = "2026-11-13"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-15"
+ora_inizio = "15:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-15"
+ora_inizio = "17:30"
+stato = "confermato"

@@ -1,0 +1,30 @@
+schema = 1
+id = "conosci-scegli-lavora-i9j2"
+tipo = "ufficiale"
+titolo = "Conosci. Scegli. Lavora"
+
+[luogo]
+nome = "Centro Altinate San Gaetano"
+
+[fonte]
+id = "F19"
+url = "https://www.progettogiovani.pd.it/conosci-scegli-lavora-ciclo-di-incontri/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "approvato"
+da = "prova"
+il = "2026-11-13"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-17"
+ora_inizio = "15:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-18"
+ora_inizio = "15:00"
+stato = "confermato"

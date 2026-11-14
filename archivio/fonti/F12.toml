@@ -1,0 +1,26 @@
+schema = 1
+id = "F12"
+nome = "Piccolo Teatro Padova"
+url = "https://www.piccolo-padova.it/"
+curatore = "Associazione Piccolo Teatro"
+copertura = "Padova, zona Paltana; cinema, teatro, ragazzi, lirica e balletto sullo schermo."
+gruppo = "Cinema e sale polivalenti"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Homepage di programmazione e pagine HTML delle singole rassegne."
+note = "È una fonte mista: distinguere film, spettacolo dal vivo e trasmissione di un’opera. La pagina usata per il recapito contiene anche informazioni associative da non riutilizzare senza aggiornamento."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@piccolo-padova.it; tel. 049 8827288"
+pagina = "https://www.piccolo-padova.it/la-convenienza-della-tessera/"
+
+[riscontro]
+titolo = "La locandiera – Appuntamenti con il Teatro Veneto"
+url = "https://www.piccolo-padova.it/appuntamenti-con-il-teatro-veneto/"
+quando = "20 novembre 2026, ore 21:15"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

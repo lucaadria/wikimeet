@@ -1,0 +1,26 @@
+schema = 1
+id = "F08"
+nome = "Orto botanico di Padova"
+url = "https://ortobotanico1545.it/calendario-eventi/mese/"
+curatore = "Orto botanico – Università di Padova"
+copertura = "Padova; natura, scienza, libri, visite e laboratori."
+gruppo = "Università, biblioteche e divulgazione"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Calendario HTML e schede evento con data, ora e condizioni di partecipazione."
+note = "Distinguere eventi pubblici e attività riservate alle scuole; conservare la richiesta di prenotazione e l’eventuale separazione fra evento e visita al giardino."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "prenotazioni@ortobotanico1545.it; tel. 049 8273939"
+pagina = "https://ortobotanico1545.it/eventi/le-piante-non-sono-animali-verdi/"
+
+[riscontro]
+titolo = "Le piante non sono animali verdi, incontro con Marco Ferrari"
+url = "https://ortobotanico1545.it/eventi/le-piante-non-sono-animali-verdi/"
+quando = "20 novembre 2026, ore 18:00–19:30"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

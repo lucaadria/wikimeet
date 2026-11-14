@@ -1,0 +1,22 @@
+schema = 1
+id = "evento-prova-a1b2"
+tipo = "ufficiale"
+titolo = "Evento di prova"
+
+[fonte]
+id = "F08"
+url = "https://example.org/evento"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "approvato"
+da = "prova"
+il = "2026-11-13"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-20"
+ora_inizio = "18:00"
+tutto_il_giorno = true
+stato = "confermato"

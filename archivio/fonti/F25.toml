@@ -1,0 +1,26 @@
+schema = 1
+id = "F25"
+nome = "Teatro Ferrari di Camposampiero"
+url = "https://www.piccionaia.org/teatro-ferrari-di-camposampiero-2/"
+curatore = "La Piccionaia, per il Comune di Camposampiero"
+copertura = "Camposampiero e pubblico dell’Alta Padovana; teatro serale, famiglie e scuole."
+gruppo = "Presìdi della provincia e Colli Euganei"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Programmazione ufficiale HTML → singolo spettacolo; programma comunale come riscontro complementare."
+note = "La homepage ufficiale mostra la data; il programma comunale conferma l’orario. La pagina elenco ha avuto un timeout nella lettura: se necessario partire dalla homepage. Distinguere gli spettacoli per le scuole da quelli aperti al pubblico."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@teatroferrari.it; tel. 366 6502085"
+pagina = "https://www.comune.camposampiero.pd.it/novita/il-teatro-per-tutti-al-ferrari-un-nuovo-ricchissimo-programma/"
+
+[riscontro]
+titolo = "Pigiama party – Baladam B-Side"
+url = "https://www.piccionaia.org/teatro-ferrari-di-camposampiero-2/"
+quando = "21 novembre 2026, ore 21:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

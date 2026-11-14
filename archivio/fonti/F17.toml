@@ -1,0 +1,26 @@
+schema = 1
+id = "F17"
+nome = "Carichi Sospesi"
+url = "https://carichisospesi.com/eventi/"
+curatore = "Circolo culturale Carichi Sospesi"
+copertura = "Padova, Portello e altre sedi; teatro, letture, performance, corsi e laboratori."
+gruppo = "Associazioni, comunità e partecipazione"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Calendario HTML → scheda evento; controllare se si tratta di spettacolo, laboratorio o corso."
+note = "Il calendario include eventi fuori dalla sede del circolo. Concordare la diffusione delle attività e mantenere modalità di ingresso e prenotazione."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "carichisospesi@gmail.com; tel. 347 4214400"
+pagina = "https://carichisospesi.com/contatti/"
+
+[riscontro]
+titolo = "Il pasto più importante della giornata, Sala Kobal – Porta Portello"
+url = "https://carichisospesi.com/evento/il-pasto-piu-importante-della-giornata/"
+quando = "14 novembre 2026, turni alle 10:00 e alle 11:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

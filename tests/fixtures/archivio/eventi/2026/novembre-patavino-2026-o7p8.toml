@@ -1,0 +1,20 @@
+schema = 1
+id = "novembre-patavino-2026-o7p8"
+tipo = "ufficiale"
+titolo = "Novembre Patavino 2026"
+
+[fonte]
+id = "F01"
+url = "https://padovacultura.padovanet.it/it/attivita-culturali/novembre-patavino-2026"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "approvato"
+da = "prova"
+il = "2026-11-13"
+
+[periodo]
+dal = "2026-11-05"
+al = "2026-12-04"
+stato = "confermato"

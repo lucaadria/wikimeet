@@ -1,0 +1,26 @@
+schema = 1
+id = "autunno-in-piazza-k3l4"
+tipo = "ufficiale"
+titolo = "Autunno in Piazza"
+
+[luogo]
+nome = "Centro storico"
+comune = "Montagnana"
+
+[fonte]
+id = "F23"
+url = "https://prolocomontagnana.it/en/eventi/post/639438/autunno-in-piazza-montagnana"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-15"
+ora_inizio = "09:00"
+ora_fine = "19:00"
+stato = "confermato"

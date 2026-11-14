@@ -1,0 +1,26 @@
+schema = 1
+id = "F03"
+nome = "Thermae Abano Montegrotto – eventi della settimana"
+url = "https://www.visitabanomontegrotto.com/events/eventi-della-settimana/"
+curatore = "Terme Colli Marketing; programma con riferimenti IAT Terme e Colli Euganei"
+copertura = "Abano, Montegrotto, Colli Euganei e altre località della provincia."
+gruppo = "Calendari territoriali e reti di promozione"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Pagina HTML con collegamenti a programmi settimanali PDF; lettura manuale delle singole voci."
+note = "Il PDF consultato copre il 9–15 novembre 2026. Il percorso del file contiene «2014/12», ma il documento è del 2026: usare le date nel contenuto, non quelle nell’URL."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@experienceabanomontegrotto.com; tel. 049 8669055"
+pagina = "https://www.visitabanomontegrotto.com/wp-content/uploads/2014/12/Manifestazioni_dal_9_al_15_novembre_2026.pdf"
+
+[riscontro]
+titolo = "Mercato settimanale di Monselice"
+url = "https://www.visitabanomontegrotto.com/wp-content/uploads/2014/12/Manifestazioni_dal_9_al_15_novembre_2026.pdf"
+quando = "9 novembre 2026, dalle 08:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

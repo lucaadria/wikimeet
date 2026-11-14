@@ -1,0 +1,24 @@
+schema = 1
+id = "festa-provinciale-del-volontariato-a2b3"
+tipo = "ufficiale"
+titolo = "Festa provinciale del volontariato e della solidarietà, Prato della Valle"
+
+[luogo]
+nome = "Prato della Valle"
+comune = "Padova"
+
+[fonte]
+id = "F18"
+url = "https://www.csvpadovarovigo.org/evento/festa-provinciale-volontariato-padova-2026/"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-09-27"
+ora_inizio = "10:00"
+ora_fine = "18:00"
+stato = "confermato"

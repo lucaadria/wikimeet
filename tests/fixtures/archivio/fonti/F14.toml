@@ -1,0 +1,26 @@
+schema = 1
+id = "F14"
+nome = "Centro d’Arte dell’Università di Padova"
+url = "https://www.centrodarte.it/programma/"
+curatore = "Centro d’Arte dell’Università di Padova ETS"
+copertura = "Padova; musica contemporanea, sperimentazione, improvvisazione e progetti fra musica e cinema."
+gruppo = "Teatro e musica"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Programma HTML → singola scheda concerto; newsletter facoltativa."
+note = "Gli eventi si svolgono in sedi diverse: il luogo del concerto non va sostituito con l’indirizzo della segreteria."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@centrodarte.it; tel. 049 5225607"
+pagina = "https://www.centrodarte.it/informazioni/"
+
+[riscontro]
+titolo = "Artifacts, Teatro Torresino"
+url = "https://www.centrodarte.it/concerti/2026-11-16-artifacts/"
+quando = "16 novembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

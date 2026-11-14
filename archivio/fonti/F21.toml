@@ -1,0 +1,26 @@
+schema = 1
+id = "F21"
+nome = "Comune di Este – Cultura ed eventi"
+url = "https://www.comune.este.pd.it/it/news"
+curatore = "Comune di Este – Settore Cultura"
+copertura = "Este; teatro, incontri, mostre, iniziative culturali e per famiglie."
+gruppo = "Presìdi della provincia e Colli Euganei"
+priorita = "P2"
+verifica = "IDX26"
+raccolta = "Notizie e programmi HTML/PDF; verificare manualmente la visualizzazione del portale prima di progettare un importatore."
+note = "Evento e contatti sono leggibili nell’indicizzazione della pagina ufficiale. L’apertura diretta ha restituito un guscio MyPortal senza il contenuto: verifica della fonte 2026 tramite indice, consultabilità diretta da ricontrollare."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "cultura@comune.este.pd.it; IAT: iat@comune.este.pd.it"
+pagina = "https://www.comune.este.pd.it/home/dettaglio/news/rassegna-teatrale-metti-una-sera-ateatro-20262027"
+
+[riscontro]
+titolo = "Le ultime lune, con Alessandro Haber – Teatro Farinelli"
+url = "https://www.comune.este.pd.it/home/dettaglio/news/rassegna-teatrale-metti-una-sera-ateatro-20262027"
+quando = "11 novembre 2026, ore 21:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

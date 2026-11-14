@@ -1,0 +1,26 @@
+schema = 1
+id = "cinecare-fest-fronte-del-porto-g7h8"
+tipo = "ufficiale"
+titolo = "CineCare Fest"
+nota = "Dalle ore 16."
+
+[luogo]
+nome = "Fronte del Porto / Porto Astra"
+indirizzo = "via Santa Maria Assunta 20"
+comune = "Padova"
+
+[fonte]
+id = "F05"
+url = "https://www.unipd.it/events/cinecare-fest"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[periodo]
+dal = "2026-11-13"
+al = "2026-11-15"
+stato = "confermato"

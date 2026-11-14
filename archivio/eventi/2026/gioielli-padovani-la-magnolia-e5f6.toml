@@ -1,0 +1,29 @@
+schema = 1
+id = "gioielli-padovani-la-magnolia-e5f6"
+tipo = "ufficiale"
+titolo = "Gioielli Padovani: visita alla fattoria La Magnolia, Campodarsego"
+
+[luogo]
+nome = "Fattoria La Magnolia"
+comune = "Campodarsego"
+
+[fonte]
+id = "F04"
+url = "https://unplipadova.it/notizie/gioielli-padovani-2026-coltivare-la-bellezza-viaggio-tra-arte-e-sapori"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-10-24"
+ora_inizio = "10:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-10-24"
+ora_inizio = "15:00"
+stato = "confermato"

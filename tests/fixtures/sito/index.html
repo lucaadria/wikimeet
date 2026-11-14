@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="wikimeet:build" content="2026-11-13">
+<title>Padova · WikiMeet</title>
+<style>:root {
+  color-scheme: light dark;
+  --sfondo: #fbfaf7;
+  --superficie: #ffffff;
+  --testo: #1b1d22;
+  --tenue: #575d66;
+  --linea: #ded9cf;
+  --accento: #1d3a8a;
+  --accento-chiaro: #e9edf9;
+  --avviso-sfondo: #fdf2d9;
+  --avviso-testo: #634600;
+  --allarme: #8c2f24;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sfondo: #14161a;
+    --superficie: #1b1e23;
+    --testo: #ecebe6;
+    --tenue: #a9afb7;
+    --linea: #343941;
+    --accento: #a9bdf5;
+    --accento-chiaro: #20283c;
+    --avviso-sfondo: #332a16;
+    --avviso-testo: #efd48f;
+    --allarme: #e79a8c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--sfondo);
+}
+
+body {
+  margin: 0;
+  background: var(--sfondo);
+  color: var(--testo);
+  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: var(--accento);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.salta {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.salta:focus {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 20;
+  background: var(--accento);
+  color: var(--sfondo);
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+}
+
+.testata {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.marchio {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.marchio a {
+  color: var(--accento);
+  text-decoration: none;
+}
+
+.testata nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem 3rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 1rem;
+}
+
+h2 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 1.75rem 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.avviso {
+  background: var(--avviso-sfondo);
+  color: var(--avviso-testo);
+  border-left: 4px solid #b07d12;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.giorni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 0.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.giorni a {
+  font-weight: 600;
+}
+
+.vuoto {
+  color: var(--tenue);
+  margin: 0.75rem 0 0;
+}
+
+.eventi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.evento {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.evento:last-child {
+  border-bottom: 0;
+}
+
+.stato {
+  margin: 0 0 0.25rem;
+  color: var(--allarme);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.titolo {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.dettagli {
+  margin: 0.25rem 0 0;
+  color: var(--tenue);
+}
+
+.nota {
+  margin: 0.4rem 0 0;
+}
+
+.fonte {
+  margin: 0.3rem 0 0;
+  color: var(--tenue);
+  font-size: 0.9rem;
+}
+
+.periodi .titolo {
+  font-size: 1.05rem;
+}
+
+.piede {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  border-top: 1px solid var(--linea);
+  color: var(--tenue);
+  font-size: 0.9rem;
+}
+
+.piede nav {
+  margin-top: 0.4rem;
+}
+
+.piede a {
+  display: inline-block;
+  padding: 0.1rem 0;
+}
+
+.fonti {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fonte-scheda {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.fonte-scheda:last-child {
+  border-bottom: 0;
+}
+
+@media print {
+  .testata nav,
+  .giorni,
+  .salta {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  a {
+    color: #000;
+  }
+
+  .evento,
+  .fonte-scheda {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<header class="testata">
+  <p class="marchio"><a href="./">WikiMeet</a></p>
+  <nav aria-label="Sezioni del sito">
+    <a href="./tutti/">Tutti gli eventi</a>
+    <a href="./fonti/">Fonti</a>
+  </nav>
+</header>
+<main id="contenuto">
+<h1>Padova</h1>
+<nav class="giorni" aria-label="Vai a un giorno">
+  <a href="./tutti/">Oggi</a>
+  <a href="./tutti/">Domani</a>
+  <a href="#giorno-2026-11-18">Questa settimana</a>
+</nav>
+<p class="vuoto">Nessun evento in bacheca per oggi.</p><section aria-labelledby="giorno-2026-11-15">
+  <h2 id="giorno-2026-11-15"><time class="data-evento" datetime="2026-11-15">Domenica 15 novembre</time></h2>
+  <ul class="eventi">
+<li class="evento">
+  <p class="titolo"><a href="https://www.monseliceturismo.it/donne-di-quadri-percorso-tra-arte-e-fantasia/">Donne di quadri – Percorso tra arte e fantasia</a></p>
+  <p class="dettagli"><time datetime="15:30">15:30</time> · Villa Pisani, Monselice</p>
+<p class="fonte">via Monselice Turismo</p></li>
+<li class="evento">
+  <p class="titolo"><a href="https://www.monseliceturismo.it/donne-di-quadri-percorso-tra-arte-e-fantasia/">Donne di quadri – Percorso tra arte e fantasia</a></p>
+  <p class="dettagli"><time datetime="17:30">17:30</time> · Villa Pisani, Monselice</p>
+<p class="fonte">via Monselice Turismo</p></li>
+<li class="evento">
+  <p class="titolo"><a href="https://prolocomontagnana.it/en/eventi/post/639438/autunno-in-piazza-montagnana">Autunno in Piazza</a></p>
+  <p class="dettagli">Orario non indicato · Montagnana</p>
+</li>
+  </ul>
+</section>
+<section aria-labelledby="giorno-2026-11-16">
+  <h2 id="giorno-2026-11-16"><time class="data-evento" datetime="2026-11-16">Lunedì 16 novembre</time></h2>
+  <ul class="eventi">
+<li class="evento">
+  <p class="titolo"><a href="https://www.centrodarte.it/concerti/2026-11-16-artifacts/">Artifacts</a></p>
+  <p class="dettagli">Orario non indicato · Teatro Torresino</p>
+</li>
+  </ul>
+</section>
+<section aria-labelledby="giorno-2026-11-17">
+  <h2 id="giorno-2026-11-17"><time class="data-evento" datetime="2026-11-17">Martedì 17 novembre</time></h2>
+  <ul class="eventi">
+<li class="evento">
+  <p class="titolo"><a href="https://www.progettogiovani.pd.it/conosci-scegli-lavora-ciclo-di-incontri/">Conosci. Scegli. Lavora</a></p>
+  <p class="dettagli"><time datetime="15:00">15:00</time> · Centro Altinate San Gaetano</p>
+</li>
+  </ul>
+</section>
+<section aria-labelledby="giorno-2026-11-18">
+  <h2 id="giorno-2026-11-18"><time class="data-evento" datetime="2026-11-18">Mercoledì 18 novembre</time></h2>
+  <ul class="eventi">
+<li class="evento">
+  <p class="titolo"><a href="https://www.progettogiovani.pd.it/conosci-scegli-lavora-ciclo-di-incontri/">Conosci. Scegli. Lavora</a></p>
+  <p class="dettagli"><time datetime="15:00">15:00</time> · Centro Altinate San Gaetano</p>
+</li>
+  </ul>
+</section>
+<section aria-labelledby="giorno-2026-11-20">
+  <h2 id="giorno-2026-11-20"><time class="data-evento" datetime="2026-11-20">Venerdì 20 novembre</time></h2>
+  <ul class="eventi">
+<li class="evento">
+  <p class="titolo"><a href="https://ortobotanico1545.it/eventi/le-piante-non-sono-animali-verdi/">Le piante non sono animali verdi</a></p>
+  <p class="dettagli"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></p>
+</li>
+  </ul>
+</section>
+<section aria-labelledby="periodi">
+  <h2 id="periodi">Mostre, rassegne e periodi</h2>
+  <ul class="eventi periodi">
+<li class="evento">
+  <p class="titolo"><a href="https://padovacultura.padovanet.it/it/attivita-culturali/novembre-patavino-2026">Novembre Patavino 2026</a></p>
+  <p class="dettagli">dal 5 novembre al 4 dicembre</p>
+<p class="fonte">via Padova Cultura</p></li>
+<li class="evento">
+  <p class="titolo"><a href="https://www.teatrostabileveneto.it/programma-stagione-26-27-teatro-stabile-del-veneto">Alcesti</a></p>
+  <p class="dettagli">dal 24 novembre al 29 novembre · Teatro Verdi di Padova</p>
+</li>
+  </ul>
+</section>
+</main>
+<footer class="piede">
+  <p>Ultima revisione della bacheca: <time datetime="2026-11-13">13 novembre 2026</time></p>
+  <nav aria-label="Informazioni">
+    <a href="./fonti/">Fonti</a> ·
+    <a href="./regole/">Regole</a> ·
+    <a href="./chi-siamo/">Chi siamo</a> ·
+    <a href="mailto:recapiti@wikimeet.example">Segnala un errore</a>
+  </nav>
+</footer>
+</body>
+</html>

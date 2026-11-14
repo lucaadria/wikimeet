@@ -1,0 +1,26 @@
+schema = 1
+id = "artifacts-e5f6"
+tipo = "ufficiale"
+titolo = "Artifacts"
+categoria = "musica"
+
+[luogo]
+nome = "Teatro Torresino"
+comune = "Padova"
+
+[fonte]
+id = "F14"
+url = "https://www.centrodarte.it/concerti/2026-11-16-artifacts/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-16"
+ora_inizio = "21:00"
+stato = "confermato"

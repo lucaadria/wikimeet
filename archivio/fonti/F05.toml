@@ -1,0 +1,26 @@
+schema = 1
+id = "F05"
+nome = "Università di Padova – Appuntamenti"
+url = "https://www.unipd.it/appuntamenti"
+curatore = "Università degli Studi di Padova"
+copertura = "Conferenze, divulgazione, cinema e cultura; Padova e sedi universitarie, anche fuori provincia."
+gruppo = "Università, biblioteche e divulgazione"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Agenda HTML → scheda evento. Il Bo Live è un ulteriore accesso alla stessa famiglia di fonti, da deduplicare."
+note = "Filtrare per luogo effettivo e accesso al pubblico: non tutti gli appuntamenti sono a Padova o aperti indistintamente. Accesso complementare: [Il Bo Live](https://ilbolive.unipd.it/it/eventi)."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "urp@unipd.it, recapito generale per individuare l’ufficio competente"
+pagina = "https://www.unipd.it/appuntamenti"
+
+[riscontro]
+titolo = "CineCare Fest, Fronte del Porto"
+url = "https://www.unipd.it/events/cinecare-fest"
+quando = "13–15 novembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

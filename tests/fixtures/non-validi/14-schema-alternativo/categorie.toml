@@ -1,0 +1,55 @@
+# Categorie dell'archivio: elenco chiuso.
+# Ogni voce ha un id (usato nei file evento) e un'etichetta pubblica.
+# Proposta del pacchetto 01; è una scelta editoriale e può cambiare.
+
+[[categorie]]
+id = "cinema"
+etichetta = "Cinema"
+
+[[categorie]]
+id = "teatro"
+etichetta = "Teatro"
+
+[[categorie]]
+id = "musica"
+etichetta = "Musica"
+
+[[categorie]]
+id = "incontri"
+etichetta = "Incontri"
+
+[[categorie]]
+id = "libri"
+etichetta = "Libri"
+
+[[categorie]]
+id = "mostre"
+etichetta = "Mostre"
+
+[[categorie]]
+id = "visite"
+etichetta = "Visite"
+
+[[categorie]]
+id = "all-aperto"
+etichetta = "All'aperto"
+
+[[categorie]]
+id = "laboratori"
+etichetta = "Laboratori"
+
+[[categorie]]
+id = "feste-e-mercati"
+etichetta = "Feste e mercati"
+
+[[categorie]]
+id = "giochi"
+etichetta = "Giochi"
+
+[[categorie]]
+id = "lingue"
+etichetta = "Lingue"
+
+[[categorie]]
+id = "sport"
+etichetta = "Sport"

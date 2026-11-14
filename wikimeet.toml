@@ -1,0 +1,14 @@
+# Configurazione del sito pubblico.
+#
+# url_base: indirizzo pubblico completo (lo usa la pagina 404).
+# Contatto per correzioni e rimozioni, mostrato in ogni pagina:
+#   email_contatto = "..."     un indirizzo di posta reale (preferibile), oppure
+#   url_segnalazioni = "..."   la pagina a cui inviare una segnalazione.
+# Se ci sono entrambi il sito mostra la posta.
+nome_sito = "WikiMeet"
+citta = "Padova"
+url_base = "https://lucaadria.github.io/wikimeet/"
+url_segnalazioni = "https://github.com/lucaadria/wikimeet/issues/new"
+giorni_in_home = 14
+giorni_avviso_revisione = 7
+fuso = "Europe/Rome"

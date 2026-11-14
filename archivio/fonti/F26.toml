@@ -1,0 +1,26 @@
+schema = 1
+id = "F26"
+nome = "Parco Regionale dei Colli Euganei"
+url = "https://www.parcocollieuganei.com/iniziative.php"
+curatore = "Ente Parco Regionale dei Colli Euganei"
+copertura = "Comuni dei Colli; escursioni, natura, visite e iniziative del Parco o dei soggetti aderenti."
+gruppo = "Presìdi della provincia e Colli Euganei"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Elenco HTML con filtri → scheda dell’iniziativa; consultare anche l’archivio per la verifica di attività."
+note = "Il Parco raccoglie anche iniziative di terzi: conservare organizzatore effettivo, luogo, prenotazione e condizioni di partecipazione."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@parcocollieuganei.com; tel. 0429 632911"
+pagina = "https://www.parcocollieuganei.com/contatti.php"
+
+[riscontro]
+titolo = "Imparare a camminare in sicurezza – Sicurezza e prevenzione, Abano Terme"
+url = "https://www.parcocollieuganei.com/iniziativa.php?id=143459"
+quando = "16 novembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

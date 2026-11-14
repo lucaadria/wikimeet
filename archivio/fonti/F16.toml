@@ -1,0 +1,26 @@
+schema = 1
+id = "F16"
+nome = "Circolo Nadir"
+url = "https://circolonadir.it/eventi/"
+curatore = "APS Circolo Nadir"
+copertura = "Padova, piazzetta Gasparotto; concerti, cineforum, presentazioni e socialità associativa."
+gruppo = "Associazioni, comunità e partecipazione"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Calendario HTML e schede evento; concordare con il circolo quali attività inserire nella bacheca generale."
+note = "Preservare identità del circolo, condizioni d’ingresso e tesseramento indicati nella singola scheda. I servizi di ascolto non sono da trasformare automaticamente in eventi pubblici."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "circolonadir@gmail.com"
+pagina = "https://circolonadir.it/contatti/"
+
+[riscontro]
+titolo = "Wetware Echo"
+url = "https://circolonadir.it/eventi/wetware-echo/"
+quando = "13 novembre 2026, ore 21:30"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

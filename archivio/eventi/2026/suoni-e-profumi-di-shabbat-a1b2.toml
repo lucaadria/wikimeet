@@ -1,0 +1,26 @@
+schema = 1
+id = "suoni-e-profumi-di-shabbat-a1b2"
+tipo = "ufficiale"
+titolo = "Suoni e profumi di Shabbat"
+nota = "Punto di ritrovo al Museo della Padova Ebraica."
+
+[luogo]
+nome = "Museo della Padova Ebraica"
+indirizzo = "via delle Piazze 26"
+comune = "Padova"
+
+[fonte]
+id = "F02"
+url = "https://www.turismopadova.it/evento/suoni-e-profumi-di-shabbat/"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-22"
+stato = "confermato"

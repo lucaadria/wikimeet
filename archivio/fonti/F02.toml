@@ -1,0 +1,26 @@
+schema = 1
+id = "F02"
+nome = "Turismo Padova"
+url = "https://www.turismopadova.it/eventi/"
+curatore = "Portale Turismo Padova / rete IAT Padova"
+copertura = "Padova e territorio provinciale; cultura, visite, musica, sport, tradizioni e fiere."
+gruppo = "Calendari territoriali e reti di promozione"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Elenco HTML filtrabile → pagina evento → eventuale sito dell’organizzatore."
+note = "Utile per ampliare le categorie e la copertura territoriale. Da deduplicare con Padova Cultura; il curatore del portale non coincide necessariamente con l’organizzatore dell’evento."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@turismopadova.it"
+pagina = "https://www.turismopadova.it/contatti/"
+
+[riscontro]
+titolo = "Suoni e profumi di Shabbat"
+url = "https://www.turismopadova.it/evento/suoni-e-profumi-di-shabbat/"
+quando = "22 novembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

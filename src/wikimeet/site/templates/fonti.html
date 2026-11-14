@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenuto %}
+<ul class="fonti">
+  {% for fonte in fonti %}
+  <li class="fonte-scheda">
+    <p class="titolo"><a href="{{ fonte.url }}">{{ fonte.nome }}</a></p>
+    <p class="dettagli">{{ fonte.curatore }}</p>
+    <p class="nota">Ultimo controllo: <time datetime="{{ fonte.controllo_iso }}">{{ fonte.controllo_testo }}</time></p>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

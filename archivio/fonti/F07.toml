@@ -1,0 +1,26 @@
+schema = 1
+id = "F07"
+nome = "Biblioteche Padovane Associate"
+url = "https://www.bpa.pd.it/"
+curatore = "Consorzio Biblioteche Padovane Associate"
+copertura = "Biblioteche aderenti della provincia; letture, presentazioni, laboratori e iniziative per famiglie."
+gruppo = "Università, biblioteche e divulgazione"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Notizie e programmi HTML/PDF → pagina della biblioteca sul catalogo provinciale, quando collegata."
+note = "La pagina «Biblioteche in Festa 2026» contiene appuntamenti in più Comuni. È una porta d’ingresso alla rete, non una garanzia di copertura di tutte le biblioteche provinciali."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@bpa.pd.it; tel. 049 8602506"
+pagina = "https://www.bpa.pd.it/notizie/biblioteche-in-festa-2026/"
+
+[riscontro]
+titolo = "Presentazione di «La ragazza di porcellana» con Anna Ziron, biblioteca di Tribano"
+url = "https://www.bpa.pd.it/notizie/biblioteche-in-festa-2026/"
+quando = "3 ottobre 2026, ore 18:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

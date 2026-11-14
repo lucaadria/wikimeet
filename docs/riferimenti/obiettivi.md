@@ -1,0 +1,5 @@
+1 - Rendere gli eventi locali facili da scoprire, raccogliendo informazioni disperse in una bacheca comune, chiara, affidabile e aggiornata.
+2 - Favorire incontri e relazioni nella vita reale, aiutando le persone a proporre attività, coinvolgere amici e trovare compagnia per partecipare.
+3 - Coltivare una socialità rispettosa, ispirata all’umanismo secolare, con moderazione attiva e attenzione al contesto, ai confini personali e alle scelte degli organizzatori sulla visibilità degli eventi.
+4 - Costruire un bene comune digitale, senza fini di lucro, finanziato da donazioni e governato con partecipazione della comunità, responsabilità definite e regole trasparenti.
+5 - Offrire un’esperienza semplice, accessibile e leggerissima, senza pubblicità, visibilità a pagamento o meccanismi progettati per trattenere le persone sullo schermo.

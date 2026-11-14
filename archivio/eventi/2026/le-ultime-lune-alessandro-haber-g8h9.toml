@@ -1,0 +1,23 @@
+schema = 1
+id = "le-ultime-lune-alessandro-haber-g8h9"
+tipo = "ufficiale"
+titolo = "Le ultime lune, con Alessandro Haber – Teatro Farinelli"
+
+[luogo]
+nome = "Teatro Farinelli"
+comune = "Este"
+
+[fonte]
+id = "F21"
+url = "https://www.comune.este.pd.it/home/dettaglio/news/rassegna-teatrale-metti-una-sera-ateatro-20262027"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-11"
+ora_inizio = "21:00"
+stato = "confermato"

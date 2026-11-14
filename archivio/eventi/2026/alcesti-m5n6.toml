@@ -1,0 +1,25 @@
+schema = 1
+id = "alcesti-m5n6"
+tipo = "ufficiale"
+titolo = "Alcesti"
+categoria = "teatro"
+
+[luogo]
+nome = "Teatro Verdi"
+comune = "Padova"
+
+[fonte]
+id = "F13"
+url = "https://www.teatrostabileveneto.it/programma-stagione-26-27-teatro-stabile-del-veneto"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[periodo]
+dal = "2026-11-24"
+al = "2026-11-29"
+stato = "confermato"

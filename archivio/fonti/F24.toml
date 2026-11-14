@@ -1,0 +1,26 @@
+schema = 1
+id = "F24"
+nome = "Comune di Piove di Sacco"
+url = "https://www.comune.piovedisacco.pd.it/it/eventi"
+curatore = "Comune di Piove di Sacco"
+copertura = "Piove di Sacco e iniziative della Saccisica; concerti, feste, mostre e cultura."
+gruppo = "Presìdi della provincia e Colli Euganei"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Calendario e notizie HTML, programmi stagionali e allegati PDF; controllare anche la homepage."
+note = "Le rassegne possono essere pubblicate come notizie anziché come singole schede nel calendario. Usare i contatti dello specifico organizzatore quando indicati."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "polisportello@comune.piove.pd.it, recapito generale; tel. 049 9709111"
+pagina = "https://www.comune.piovedisacco.pd.it/it"
+
+[riscontro]
+titolo = "Concerto di San Martino – 21ª stagione concertistica, Teatro Filarmonico"
+url = "https://comune.piovedisacco.pd.it/it/news/21a-stagione-concertistica-della-citta-di-piove-di-sacco"
+quando = "13 novembre 2026, ore 20:45"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

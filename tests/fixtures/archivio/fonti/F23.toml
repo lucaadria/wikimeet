@@ -1,0 +1,26 @@
+schema = 1
+id = "F23"
+nome = "Pro Loco Montagnana"
+url = "https://prolocomontagnana.it/eventi"
+curatore = "Pro Loco Montagnana"
+copertura = "Montagnana; mercatini, feste, incontri, iniziative cittadine e tradizioni."
+gruppo = "Presìdi della provincia e Colli Euganei"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Pagina eventi e notizie HTML; verificare data nel titolo e nel programma, non soltanto nei metadati del post."
+note = "Il sito può reindirizzare alla sezione /en/ e mostrare errori tecnici nel testo estratto; gli appuntamenti sono comunque leggibili. Preferibile, per ora, al calendario turistico vuoto nella consultazione."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@prolocomontagnana.it; tel. 371 3400673"
+pagina = "https://prolocomontagnana.it/en/contatti"
+
+[riscontro]
+titolo = "Autunno in Piazza"
+url = "https://prolocomontagnana.it/en/eventi/post/639438/autunno-in-piazza-montagnana"
+quando = "15 novembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

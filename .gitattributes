@@ -1,0 +1,3 @@
+# Fine riga LF su ogni sistema: i test confrontano i file byte per byte.
+* text=auto eol=lf
+*.png binary

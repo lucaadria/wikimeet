@@ -1,0 +1,26 @@
+schema = 1
+id = "F11"
+nome = "Cinema Lux / Movie Connection"
+url = "https://www.movieconnection.it/lux/"
+curatore = "Programmazione del Cinema Lux, collegata al circolo The Last Tycoon"
+copertura = "Padova; cinema d’essai, rassegne e proiezioni in versione originale."
+gruppo = "Cinema e sale polivalenti"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Elenco HTML delle proiezioni → scheda con data e ora; newsletter facoltativa."
+note = "Fonte pertinente al primo esperimento «andiamo al cinema insieme». Tenere distinti titolo del film, anno di produzione e data della proiezione."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "tycoon.pd@gmail.com; tel. 049 751894"
+pagina = "https://www.movieconnection.it/lux/"
+
+[riscontro]
+titolo = "Minnie e Moskowitz, versione originale sottotitolata"
+url = "https://www.movieconnection.it/proiezione/minnie-e-moskowitz-john-cassavetes-usa-1971-114-vos/"
+quando = "12 novembre 2026, ore 20:30"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

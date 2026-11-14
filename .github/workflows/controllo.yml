@@ -1,0 +1,88 @@
+name: Controllo
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      soglia_giorni:
+        description: "Giorni oltre i quali la build è vecchia"
+        required: false
+        default: "2"
+      giorni_fonti:
+        description: "Giorni oltre i quali una fonte P1 è trascurata"
+        required: false
+        default: "10"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: controllo
+  cancel-in-progress: false
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    env:
+      SITO_URL: ${{ vars.SITO_URL }}
+      SOGLIA_GIORNI: ${{ inputs.soglia_giorni || '2' }}
+      GIORNI_FONTI: ${{ inputs.giorni_fonti || '10' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Installa uv e Python
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: "0.13.8"
+          python-version: "3.11"
+      - name: Dipendenze
+        run: uv sync --frozen
+      - name: Controlla la pagina e le fonti
+        run: |
+          ALLARME="$RUNNER_TEMP/allarme.txt"
+          : > "$ALLARME"
+
+          if [ -z "$SITO_URL" ]; then
+            echo "La variabile SITO_URL non è impostata." >> "$ALLARME"
+          else
+            STATUS=$(curl -sSL --max-time 30 -o "$RUNNER_TEMP/pagina.html" -w '%{http_code}' -- "$SITO_URL" || echo "000")
+            if [ "$STATUS" != "200" ]; then
+              echo "La pagina pubblica ha risposto $STATUS invece di 200." >> "$ALLARME"
+            else
+              OGGI=$(TZ=Europe/Rome date +%F)
+              if ! USCITA=$(uv run python -m wikimeet.monitoring --file "$RUNNER_TEMP/pagina.html" --oggi "$OGGI" --soglia "$SOGLIA_GIORNI" 2>&1); then
+                printf '%s\n\n' "$USCITA" >> "$ALLARME"
+              fi
+            fi
+          fi
+
+          if ! USCITA=$(uv run wm fonti --da-controllare --giorni "$GIORNI_FONTI" 2>&1); then
+            printf '%s\n\n' "$USCITA" >> "$ALLARME"
+          fi
+
+          if [ -s "$ALLARME" ]; then
+            echo "ALLARME=1" >> "$GITHUB_ENV"
+            cat "$ALLARME"
+          else
+            echo "Nessun allarme."
+          fi
+      - name: Apri o aggiorna la segnalazione
+        if: env.ALLARME == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY="$(cat "$RUNNER_TEMP/allarme.txt")
+
+          Workflow: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh label create allarme --color B60205 --description "Controllo automatico della bacheca" --force >/dev/null 2>&1 || true
+          NUMERO=$(gh issue list --label allarme --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$NUMERO" ]; then
+            gh issue comment "$NUMERO" --body "$BODY"
+          else
+            gh issue create --title "Allarme bacheca: controllo fallito" --label allarme --body "$BODY"
+          fi
+      - name: Esci con errore
+        if: env.ALLARME == '1'
+        run: exit 1

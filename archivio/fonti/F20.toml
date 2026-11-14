@@ -1,0 +1,26 @@
+schema = 1
+id = "F20"
+nome = "Comune di Cittadella – Tutti gli eventi"
+url = "https://www.comune.cittadella.pd.it/tutti-gli-eventi/"
+curatore = "Comune di Cittadella – ufficio Cultura, Turismo e Associazioni"
+copertura = "Cittadella e frazioni; cultura, musica, biblioteca, associazioni e iniziative cittadine."
+gruppo = "Presìdi della provincia e Colli Euganei"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Elenco HTML e schede comunali con date, orari e organizzatori."
+note = "L’elenco contiene anche archivio: filtrare la data dell’evento. La scheda verificata distingue il contatto dell’organizzatore da quello dell’ufficio comunale."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "cultura@comune.cittadella.pd.it; tel. 049 9413473"
+pagina = "https://www.comune.cittadella.pd.it/amministrazione/unita_organizzativa/fondazione-sport-cultura-turismo-associazioni/"
+
+[riscontro]
+titolo = "Cittadella Sacra 2026 – seconda serata: Mater Salvatoris Mundi"
+url = "https://www.comune.cittadella.pd.it/vivere-il-comune/eventi/cittadella-sacra-2026-2-serata/"
+quando = "14 novembre 2026, ore 20:45"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

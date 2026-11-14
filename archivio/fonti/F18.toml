@@ -1,0 +1,26 @@
+schema = 1
+id = "F18"
+nome = "CSV di Padova e Rovigo"
+url = "https://www.csvpadovarovigo.org/"
+curatore = "Centro Servizio Volontariato di Padova e Rovigo"
+copertura = "Associazionismo, volontariato, incontri e iniziative civiche delle due province."
+gruppo = "Associazioni, comunità e partecipazione"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Sezione eventi delle associazioni e schede HTML; risalire all’associazione organizzatrice."
+note = "Filtrare la provincia di Padova. Separare eventi aperti da corsi riservati, scadenze di concorsi e attività di servizio."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@csvpadovarovigo.org; tel. 049 8686849"
+pagina = "https://www.csvpadovarovigo.org/evento/festa-provinciale-volontariato-padova-2026/"
+
+[riscontro]
+titolo = "Festa provinciale del volontariato e della solidarietà, Prato della Valle"
+url = "https://www.csvpadovarovigo.org/evento/festa-provinciale-volontariato-padova-2026/"
+quando = "27 settembre 2026, ore 10:00–18:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

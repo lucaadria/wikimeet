@@ -1,0 +1,23 @@
+schema = 1
+id = "artifacts-e5f6"
+tipo = "ufficiale"
+titolo = "Artifacts"
+
+[luogo]
+nome = "Teatro Torresino"
+
+[fonte]
+id = "F14"
+url = "https://www.centrodarte.it/concerti/2026-11-16-artifacts/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "approvato"
+da = "prova"
+il = "2026-11-13"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-16"
+stato = "confermato"

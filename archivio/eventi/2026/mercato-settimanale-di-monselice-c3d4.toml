@@ -1,0 +1,22 @@
+schema = 1
+id = "mercato-settimanale-di-monselice-c3d4"
+tipo = "ufficiale"
+titolo = "Mercato settimanale di Monselice"
+
+[luogo]
+comune = "Monselice"
+
+[fonte]
+id = "F03"
+url = "https://www.visitabanomontegrotto.com/wp-content/uploads/2014/12/Manifestazioni_dal_9_al_15_novembre_2026.pdf"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-09"
+ora_inizio = "08:00"
+stato = "confermato"

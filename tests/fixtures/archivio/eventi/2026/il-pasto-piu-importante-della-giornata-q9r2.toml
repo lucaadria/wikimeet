@@ -1,0 +1,30 @@
+schema = 1
+id = "il-pasto-piu-importante-della-giornata-q9r2"
+tipo = "ufficiale"
+titolo = "Il pasto più importante della giornata"
+
+[luogo]
+nome = "Sala Kobal – Porta Portello"
+
+[fonte]
+id = "F17"
+url = "https://carichisospesi.com/evento/il-pasto-piu-importante-della-giornata/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "approvato"
+da = "prova"
+il = "2026-11-13"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-14"
+ora_inizio = "10:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-14"
+ora_inizio = "11:00"
+stato = "confermato"

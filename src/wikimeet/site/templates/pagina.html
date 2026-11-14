@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block contenuto %}
+{{ contenuto }}
+{% if mostra_contatto %}
+<p>Per correzioni e rimozioni: <a href="{{ config.contatto_href }}">{{ config.contatto_testo }}</a>.</p>
+{% endif %}
+{% endblock %}

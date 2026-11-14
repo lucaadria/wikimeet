@@ -1,0 +1,23 @@
+schema = 1
+id = "wetware-echo-y9z2"
+tipo = "ufficiale"
+titolo = "Wetware Echo"
+
+[luogo]
+nome = "Circolo Nadir"
+comune = "Padova"
+
+[fonte]
+id = "F16"
+url = "https://circolonadir.it/eventi/wetware-echo/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-13"
+ora_inizio = "21:30"
+stato = "confermato"

@@ -1,0 +1,8 @@
+# Configurazione di prova: i test non leggono mai quella di produzione.
+nome_sito = "WikiMeet"
+citta = "Padova"
+url_base = "https://wikimeet.example/"
+email_contatto = "recapiti@wikimeet.example"
+giorni_in_home = 14
+giorni_avviso_revisione = 7
+fuso = "Europe/Rome"

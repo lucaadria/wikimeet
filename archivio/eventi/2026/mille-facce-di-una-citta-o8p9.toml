@@ -1,0 +1,22 @@
+schema = 1
+id = "mille-facce-di-una-citta-o8p9"
+tipo = "ufficiale"
+titolo = "Mille facce di una città, Galleria Civica Cavour"
+
+[luogo]
+nome = "Galleria Civica Cavour"
+comune = "Padova"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/mostra-mille-facce-citta-240mila-ritratti-padovani-galleria-cavour-16-gennaio-15-marzo-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[periodo]
+dal = "2026-01-16"
+al = "2026-03-15"
+stato = "confermato"

@@ -1,0 +1,26 @@
+schema = 1
+id = "F04"
+nome = "UNPLI Padova – Pro Loco padovane"
+url = "https://unplipadova.it/eventi-deskline"
+curatore = "Comitato provinciale UNPLI Padova APS"
+copertura = "Provincia; sagre, feste, visite, tradizioni e iniziative delle Pro Loco."
+gruppo = "Calendari territoriali e reti di promozione"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Pagina eventi e notizie delle rassegne; aprire i programmi dettagliati e i siti delle Pro Loco coinvolte."
+note = "La prova 2026 viene dal programma della rassegna, non dalla sola dicitura «Tesseramento 2026». La fonte può aiutare anche a identificare nuovi calendari comunali."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "segreteria@unplipadova.it; tel. 049 9303809"
+pagina = "https://www.unplipadova.it/unpli-padova"
+
+[riscontro]
+titolo = "Gioielli Padovani: visita alla fattoria La Magnolia, Campodarsego"
+url = "https://unplipadova.it/notizie/gioielli-padovani-2026-coltivare-la-bellezza-viaggio-tra-arte-e-sapori"
+quando = "24 ottobre 2026, turni alle 10:00 e alle 15:00"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

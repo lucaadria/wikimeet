@@ -1,0 +1,26 @@
+schema = 1
+id = "cittadella-sacra-2026-e6f7"
+tipo = "ufficiale"
+titolo = "Cittadella Sacra 2026 – 2ª serata"
+
+[luogo]
+nome = "Chiesa di S. Maria del Carmine"
+comune = "Cittadella"
+
+[fonte]
+id = "F20"
+url = "https://www.comune.cittadella.pd.it/vivere-il-comune/eventi/cittadella-sacra-2026-2-serata/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-14"
+ora_inizio = "20:45"
+ora_fine = "23:00"
+stato = "confermato"

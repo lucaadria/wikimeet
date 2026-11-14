@@ -1,0 +1,24 @@
+schema = 1
+id = "novembre-patavino-2026-o7p8"
+tipo = "ufficiale"
+titolo = "Novembre Patavino 2026"
+nota = "Appuntamenti in più sedi della città, tutti su prenotazione fino a esaurimento posti."
+
+[luogo]
+comune = "Padova"
+
+[fonte]
+id = "F01"
+url = "https://padovacultura.padovanet.it/it/attivita-culturali/novembre-patavino-2026"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[periodo]
+dal = "2026-11-05"
+al = "2026-12-04"
+stato = "confermato"

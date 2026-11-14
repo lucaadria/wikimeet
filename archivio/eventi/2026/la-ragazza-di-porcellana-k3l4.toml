@@ -1,0 +1,23 @@
+schema = 1
+id = "la-ragazza-di-porcellana-k3l4"
+tipo = "ufficiale"
+titolo = "Presentazione di «La ragazza di porcellana» con Anna Ziron"
+
+[luogo]
+nome = "Biblioteca di Tribano"
+comune = "Tribano"
+
+[fonte]
+id = "F07"
+url = "https://www.bpa.pd.it/notizie/biblioteche-in-festa-2026/"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-10-03"
+ora_inizio = "18:00"
+stato = "confermato"

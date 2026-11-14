@@ -1,0 +1,26 @@
+schema = 1
+id = "F06"
+nome = "Biblioteche Civiche di Padova"
+url = "https://www.bibliotechecivichepadova.it/it/eventi-attivita"
+curatore = "Comune di Padova – Biblioteche Civiche"
+copertura = "Città e quartieri; letture, gruppi di lettura, incontri e attività per diverse età."
+gruppo = "Università, biblioteche e divulgazione"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Pagina «Eventi e attività», dettagli e programmi delle singole biblioteche; newsletter come supporto facoltativo."
+note = "Buona copertura dei quartieri. Il periodo di una rassegna non indica necessariamente attività ogni giorno: estrarre le singole date dal programma."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "biblioteca.civica@comune.padova.it; tel. 049 8204811"
+pagina = "https://www.bibliotechecivichepadova.it/it/biblioteca"
+
+[riscontro]
+titolo = "Pagine Maestre 2026–2027"
+url = "https://www.bibliotechecivichepadova.it/it/eventi-attivita"
+quando = "Dal 23 ottobre 2026 al 5 marzo 2027"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

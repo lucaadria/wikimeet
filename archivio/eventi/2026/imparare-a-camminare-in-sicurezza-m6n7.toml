@@ -1,0 +1,29 @@
+schema = 1
+id = "imparare-a-camminare-in-sicurezza-m6n7"
+tipo = "ufficiale"
+titolo = "Imparare a camminare in sicurezza – 3° incontro: Sicurezza e prevenzione"
+categoria = "incontri"
+nota = "Ritrovo alle 15:30; conclusione alle 17:30 circa."
+
+[luogo]
+nome = "Biblioteca Civica, sala seminari"
+indirizzo = "Via Matteotti 71"
+comune = "Abano Terme"
+
+[fonte]
+id = "F26"
+url = "https://www.parcocollieuganei.com/iniziativa.php?id=143459"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-16"
+ora_inizio = "15:30"
+ora_fine = "17:30"
+stato = "confermato"

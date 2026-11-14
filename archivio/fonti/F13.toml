@@ -1,0 +1,26 @@
+schema = 1
+id = "F13"
+nome = "Teatro Verdi / Teatro Stabile del Veneto"
+url = "https://www.teatrostabileveneto.it/teatro-verdi-padova"
+curatore = "Fondazione Teatro Stabile del Veneto"
+copertura = "Padova; prosa e spettacoli del Teatro Verdi. Il sito comprende anche altre città."
+gruppo = "Teatro e musica"
+priorita = "P2"
+verifica = "D26"
+raccolta = "Programma di stagione HTML → spettacolo → singole repliche e biglietteria."
+note = "Filtrare esplicitamente il Teatro Verdi di Padova. Gli orari possono cambiare tra le repliche dello stesso spettacolo."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@teatrostabileveneto.it; pagina dei recapiti delle singole sedi"
+pagina = "https://www.teatrostabileveneto.it/contatti"
+
+[riscontro]
+titolo = "Alcesti, Teatro Verdi di Padova"
+url = "https://www.teatrostabileveneto.it/programma-stagione-26-27-teatro-stabile-del-veneto"
+quando = "24–29 novembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

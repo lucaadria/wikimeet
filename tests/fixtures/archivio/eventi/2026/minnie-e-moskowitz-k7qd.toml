@@ -1,0 +1,24 @@
+schema = 1
+id = "minnie-e-moskowitz-k7qd"
+tipo = "ufficiale"
+titolo = "Minnie e Moskowitz"
+
+[luogo]
+nome = "Cinema Lux"
+
+[fonte]
+id = "F11"
+url = "https://www.movieconnection.it/proiezione/minnie-e-moskowitz-john-cassavetes-usa-1971-114-vos/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-13"
+
+[revisione]
+stato = "approvato"
+da = "prova"
+il = "2026-11-13"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-12"
+ora_inizio = "20:30"
+stato = "confermato"

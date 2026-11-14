@@ -1,0 +1,28 @@
+schema = 1
+id = "suite-a-due-valle-vitis-w7x8"
+tipo = "ufficiale"
+titolo = "Suite a due"
+categoria = "musica"
+rassegna = "Scatola sonora 2026"
+
+[luogo]
+nome = "Barco Teatro"
+indirizzo = "via Orto Botanico 12"
+comune = "Padova"
+
+[fonte]
+id = "F15"
+url = "https://barcoteatro.it/musica/valle-vitis-14-11-026"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-14"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-14"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-14"
+ora_inizio = "20:30"
+stato = "confermato"

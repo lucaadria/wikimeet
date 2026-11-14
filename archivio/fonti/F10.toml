@@ -1,0 +1,26 @@
+schema = 1
+id = "F10"
+nome = "Cinema Porto Astra"
+url = "https://portoastra.it/"
+curatore = "Cinema Porto Astra"
+copertura = "Padova; proiezioni, versioni originali, rassegne e incontri con autori."
+gruppo = "Cinema e sale polivalenti"
+priorita = "P1"
+verifica = "D26"
+raccolta = "Programmazione HTML e notizie delle rassegne → scheda film/proiezione e biglietteria ufficiale."
+note = "Per il caso d’uso del cinema in lingua originale conservare VOS/VO solo quando dichiarato per quella proiezione. La data di uscita del film non è la data dell’evento."
+ultimo_controllo = "2026-11-13"
+
+[contatto]
+testo = "info@portoastra.it"
+pagina = "https://portoastra.it/contatti/"
+
+[riscontro]
+titolo = "Werner Herzog. Radical Dreamer – rassegna Grandi Maestri"
+url = "https://portoastra.it/grandi-maestri-2026-2027-5-grandi-film-ununica-stagione/"
+quando = "30 novembre e 1 dicembre 2026"
+
+[pubblicazione]
+regola = "aperta"
+adesione = "non_contattata"
+aggiornato_il = "2026-11-13"

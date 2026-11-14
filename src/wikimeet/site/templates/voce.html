@@ -1,0 +1,15 @@
+{% macro voce(v) %}
+<li class="evento">
+  {% if v.stato %}<p class="stato">{{ v.stato }}{% if v.nota_stato %} — {{ v.nota_stato }}{% endif %}</p>{% endif %}
+  <p class="titolo"><a href="{{ v.url }}">{{ v.titolo }}</a></p>
+  <p class="dettagli">
+    {%- if v.periodo_testo %}{{ v.periodo_testo }}
+    {%- elif v.ora_inizio %}<time datetime="{{ v.ora_inizio }}">{{ v.ora_inizio }}</time>{% if v.ora_fine %}–<time datetime="{{ v.ora_fine }}">{{ v.ora_fine }}</time>{% endif %}
+    {%- else %}{{ v.ora_testo }}{% endif -%}
+    {%- if v.luogo %} · {{ v.luogo }}{% endif -%}
+    {%- if v.categoria %} · {{ v.categoria }}{% endif -%}
+  </p>
+  {% if v.nota %}<p class="nota">{{ v.nota }}</p>{% endif %}
+  {% if v.fonte_via %}<p class="fonte">via {{ v.fonte_via }}</p>{% endif %}
+</li>
+{% endmacro %}

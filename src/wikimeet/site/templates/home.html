@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenuto %}
+<nav class="giorni" aria-label="Vai a un giorno">
+  <a href="{{ oggi_anchor }}">Oggi</a>
+  <a href="{{ domani_anchor }}">Domani</a>
+  <a href="{{ settimana_anchor }}">Questa settimana</a>
+</nav>
+{% if not oggi_ha_eventi %}<p class="vuoto">Nessun evento in bacheca per oggi.</p>{% endif %}
+{% include "liste.html" %}
+{% endblock %}

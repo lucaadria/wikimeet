@@ -25,7 +25,7 @@ Repository: <https://github.com/lucaadria/wikimeet> · Sito: <https://lucaadria.
 | 5 Dominio | indirizzo `github.io`, HTTPS attivo |
 | 6 Notifiche dei workflow falliti | **da controllare** nelle impostazioni dell'account |
 | 7 Variabile `SITO_URL` | fatto |
-| 9 Configurazione del sito | `url_base` reale; contatto provvisorio con `url_segnalazioni` (ADR-15) |
+| 9 Configurazione del sito | `url_base` reale; `email_contatto` impostato (ADR-15) |
 | §4 Copia di sicurezza presso un altro fornitore | **da fare** |
 | §6 Controllo esterno di raggiungibilità | **da fare** |
 

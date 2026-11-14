@@ -124,3 +124,4 @@ Le decisioni sotto riportano quelle proposte in `docs/PIANO.md` §3.2. Il piano 
 - **Motivo:** andare online senza pubblicare un indirizzo personale né un recapito finto. Una segnalazione su GitHub richiede un account: è un limite accettato per il prototipo, da superare con `email_contatto`.
 - **Da fare:** creare la casella dedicata e impostare `email_contatto`; scegliere le licenze di codice e dati (il piano, §8, suggerisce un parere per i dati).
 - **Alternative scartate:** pubblicare l'indirizzo personale; rimandare la pubblicazione.
+- **Aggiornamento, 2026-11-14:** Luca ha indicato il recapito `luca@lucaadria.it`: è ora `email_contatto` in `wikimeet.toml` e compare in ogni pagina. `url_segnalazioni` non è più impostato; le segnalazioni su GitHub restano possibili e sono citate nel README. Resta da decidere la licenza.

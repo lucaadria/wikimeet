@@ -8,7 +8,7 @@ Fase 1 (MVP): archivio in file TOML e sito statico. Niente account, niente serve
 
 ## Segnalare un errore o chiedere una rimozione
 
-Apri una [segnalazione](https://github.com/lucaadria/wikimeet/issues/new). Se organizzi un evento e vuoi una correzione, o preferisci non comparire in bacheca, scrivilo lì: correggiamo o rimuoviamo.
+Scrivi a <luca@lucaadria.it>, oppure apri una [segnalazione](https://github.com/lucaadria/wikimeet/issues/new). Se organizzi un evento e vuoi una correzione, o preferisci non comparire in bacheca, basta dirlo: correggiamo o rimuoviamo.
 
 ## Come funziona
 

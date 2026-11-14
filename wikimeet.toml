@@ -8,7 +8,7 @@
 nome_sito = "WikiMeet"
 citta = "Padova"
 url_base = "https://lucaadria.github.io/wikimeet/"
-url_segnalazioni = "https://github.com/lucaadria/wikimeet/issues/new"
+email_contatto = "luca@lucaadria.it"
 giorni_in_home = 14
 giorni_avviso_revisione = 7
 fuso = "Europe/Rome"

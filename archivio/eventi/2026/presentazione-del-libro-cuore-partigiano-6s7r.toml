@@ -1,0 +1,23 @@
+schema = 1
+id = "presentazione-del-libro-cuore-partigiano-6s7r"
+tipo = "ufficiale"
+titolo = "Presentazione del libro \"Cuore partigiano\" con Vincenzo Calò a Padova"
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Casa del Popolo"
+indirizzo = "Via Pontevigodarzere, 49, Padova, Pontevigodarzere"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/presentazione-libro-cuore-partigiano-vincenzo-calo-padova-28-novembre-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-28"
+stato = "confermato"

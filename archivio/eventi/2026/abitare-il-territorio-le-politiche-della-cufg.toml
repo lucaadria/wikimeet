@@ -1,0 +1,28 @@
+schema = 1
+id = "abitare-il-territorio-le-politiche-della-cufg"
+tipo = "ufficiale"
+titolo = "Abitare il territorio. Le politiche della casa tra Europa, Italia e Veneto"
+nota = "La partecipazione è gratuita, con iscrizione obbligatoria."
+
+[luogo]
+nome = "OIC Fondazione Opera Immacolata Concezione di Padova"
+indirizzo = "via Toblino, 53 - Padova"
+comune = "Padova"
+
+[fonte]
+id = "F05"
+url = "https://www.unipd.it/events/abitare-il-territorio-le-politiche-della-casa-tra-europa-italia-e-veneto"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+ora_inizio = "09:00"
+ora_fine = "13:00"
+stato = "confermato"

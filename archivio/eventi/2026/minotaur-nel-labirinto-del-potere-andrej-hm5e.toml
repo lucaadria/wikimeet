@@ -1,0 +1,34 @@
+schema = 1
+id = "minotaur-nel-labirinto-del-potere-andrej-hm5e"
+tipo = "ufficiale"
+titolo = "MINOTAUR – NEL LABIRINTO DEL POTERE – Andrej Petrovič Zvjagincev # Fra, Lett, Ger 2026 (135′)"
+
+[luogo]
+nome = "cinema Lux"
+indirizzo = "via Cavallotti,9"
+comune = "Padova"
+
+[fonte]
+id = "F11"
+url = "https://www.movieconnection.it/proiezione/minotaur-nel-labirinto-del-potere-andrej-petrovic-zvjagincev-fra-lett-ger-2026-135-2/2026-11-28/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-28"
+ora_inizio = "18:00"
+ora_fine = "20:45"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-29"
+ora_inizio = "20:00"
+ora_fine = "23:00"
+stato = "confermato"

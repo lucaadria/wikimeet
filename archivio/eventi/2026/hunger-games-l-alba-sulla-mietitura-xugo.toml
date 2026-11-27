@@ -1,0 +1,104 @@
+schema = 1
+id = "hunger-games-l-alba-sulla-mietitura-xugo"
+tipo = "ufficiale"
+titolo = "Hunger Games – L’alba sulla mietitura"
+
+[luogo]
+nome = "Cinema Porto Astra"
+indirizzo = "Via Santa Maria Assunta, 20"
+comune = "Padova"
+
+[fonte]
+id = "F10"
+url = "https://portoastra.it/film/hunger-games-lalba-sulla-mietitura/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+ora_inizio = "17:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-27"
+ora_inizio = "20:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o3"
+data = "2026-11-28"
+ora_inizio = "14:35"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o4"
+data = "2026-11-28"
+ora_inizio = "17:50"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o5"
+data = "2026-11-28"
+ora_inizio = "21:10"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o6"
+data = "2026-11-29"
+ora_inizio = "14:35"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o7"
+data = "2026-11-29"
+ora_inizio = "17:50"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o8"
+data = "2026-11-29"
+ora_inizio = "21:10"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o9"
+data = "2026-11-30"
+ora_inizio = "17:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o10"
+data = "2026-11-30"
+ora_inizio = "20:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o11"
+data = "2026-12-01"
+ora_inizio = "17:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o12"
+data = "2026-12-01"
+ora_inizio = "20:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o13"
+data = "2026-12-02"
+ora_inizio = "17:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o14"
+data = "2026-12-02"
+ora_inizio = "20:30"
+stato = "confermato"

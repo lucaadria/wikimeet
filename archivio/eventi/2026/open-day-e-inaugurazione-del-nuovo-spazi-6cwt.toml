@@ -1,0 +1,23 @@
+schema = 1
+id = "open-day-e-inaugurazione-del-nuovo-spazi-6cwt"
+tipo = "ufficiale"
+titolo = "Open day e inaugurazione del nuovo Spazio Officina-Via del Folo a Cittadella"
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Spazio Officina-Via del Folo"
+indirizzo = "Via del Folo, 21, Cittadella,"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/open-day-spazio-officina-cittadella-29-novembre-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-29"
+stato = "confermato"

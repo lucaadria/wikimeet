@@ -1,0 +1,23 @@
+schema = 1
+id = "alle-padovanelle-i-biscotti-di-classe-a-sczx"
+tipo = "ufficiale"
+titolo = "Alle Padovanelle i \"Biscotti di classe\" a sostegno di \"Dance Well\", la danza per chi vive con il Parkinson"
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Ippodromo V.S. Breda - Le Padovanelle"
+indirizzo = "Via dell'Ippodromo, 4, Padova, Ponte di Brenta"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/raccolta-fondi-ippodromo-breda-dance-well-28-novembre-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-28"
+stato = "confermato"

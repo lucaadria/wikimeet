@@ -1,0 +1,41 @@
+schema = 1
+id = "il-canto-della-foresta-vincent-munier-fr-2klt"
+tipo = "ufficiale"
+titolo = "IL CANTO DELLA FORESTA – Vincent Munier # Francia 2025 (95′)"
+
+[luogo]
+nome = "cinema Lux"
+indirizzo = "via Cavallotti,9"
+comune = "Padova"
+
+[fonte]
+id = "F11"
+url = "https://www.movieconnection.it/proiezione/il-canto-della-foresta-vincent-munier-francia-2025-95-4/2026-11-27/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+ora_inizio = "21:00"
+ora_fine = "22:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-28"
+ora_inizio = "16:00"
+ora_fine = "18:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o3"
+data = "2026-11-29"
+ora_inizio = "16:00"
+ora_fine = "18:00"
+stato = "confermato"

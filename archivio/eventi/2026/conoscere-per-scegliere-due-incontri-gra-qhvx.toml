@@ -1,0 +1,23 @@
+schema = 1
+id = "conoscere-per-scegliere-due-incontri-gra-qhvx"
+tipo = "ufficiale"
+titolo = "\"Conoscere per scegliere\", due incontri gratuiti per gli over 65 a Padova"
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Camera di Commercio di Padova"
+indirizzo = "Piazza dell'Insurrezione, 1/A, Padova, Piazze"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/incontri-padova-conoscere-over-65-30-novembre-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-30"
+stato = "confermato"

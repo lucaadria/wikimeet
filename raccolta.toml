@@ -1,0 +1,56 @@
+# Configurazione della raccolta (wm raccogli).
+#
+# [escludi] frasi: se una frase compare in una pagina, si toglie dal testo e dai link salvati
+#   il blocco più piccolo che la contiene (paragrafo, voce di elenco, riquadro). La copia HTML
+#   resta intatta. Il confronto ignora maiuscole, spazi e apostrofi tipografici.
+# [domini] solo_manuale: siti che lo strumento non contatta mai; si usano copie salvate a mano.
+# [domini] non_originali: siti che non sono mai la «pagina originale» di un evento.
+# [fonti.Fnn] link_evento: espressione regolare sul percorso dei link alle pagine evento.
+
+[escludi]
+frasi = []
+
+[domini]
+solo_manuale = []
+non_originali = [
+    "facebook.com", "instagram.com", "x.com", "twitter.com", "whatsapp.com", "t.me",
+    "google.com", "goo.gl", "citynews.it",
+]
+
+[originale]
+parole_chiave = [
+    "sito ufficiale", "maggiori informazioni", "programma", "biglietti", "prenota", "info",
+]
+
+# P1 senza sezione: F03 (i programmi sono PDF settimanali), F04 (widget
+# Deskline/Feratel e notizie, nessuna scheda evento HTML), F07 (gli eventi
+# stanno nel catalogo OPAC dietro la verifica del browser). Cfr. rapporto 12.
+
+[fonti.F01]
+link_evento = '^/it/(?:attivita-culturali|musei)/(?!didattica$|video$)[^/]+$'
+escludi = []
+
+[fonti.F02]
+link_evento = '^/evento/[^/]+/?$'
+escludi = []
+
+[fonti.F05]
+link_evento = '^/it/events/[^/]+$'
+escludi = []
+
+[fonti.F10]
+link_evento = '^/film/[^/]+$'
+escludi = []
+
+[fonti.F11]
+link_evento = '^/proiezione/[^/]+(?:/[0-9]{4}-[0-9]{2}-[0-9]{2})?/$'
+escludi = []
+
+[json_fonti.CinemaRex]
+# Endpoint pubblico che la pagina del cinema carica da sé (non è una fonte del
+# registro: vedi il rapporto del pacchetto 14). Si legge con `wm raccogli --json`.
+url = "https://www.cinemarex.it/pages/rexJsonCompact.php"
+
+[fonti.F27]
+link_evento = '^/eventi/[^/]+\.html$'
+escludi = []

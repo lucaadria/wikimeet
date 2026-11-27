@@ -1,0 +1,23 @@
+schema = 1
+id = "padova-guardarla-con-occhi-nuovi-una-vis-u3bp"
+tipo = "ufficiale"
+titolo = "Padova, guardarla con occhi nuovi: una visita guidata speciale per il \"Black Friday\""
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Prato della Valle"
+indirizzo = "Prato della Valle, Padova, Prato"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/padova-visita-28-novembre-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-28"
+stato = "confermato"

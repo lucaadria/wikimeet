@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import functools
+import json
 import random
 import subprocess
 import sys
 import tempfile
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -41,7 +43,32 @@ from .archive.sources import (
     is_publishable,
     source_by_id,
 )
-from .archive.store import Diagnostic, load_archive, load_source, new_id, write_event, write_source
+from .archive.store import (
+    Diagnostic,
+    event_to_toml,
+    load_archive,
+    load_source,
+    new_id,
+    write_event,
+    write_source,
+)
+from .ingest.cinema_rex import parse_cinema_rex
+from .ingest.collect import collect
+from .ingest.draft import (
+    DraftError,
+    build_draft,
+    build_original_draft,
+    draft_title,
+    original_title,
+    select_original,
+    standard_note,
+)
+from .ingest.errors import IngestError
+from .ingest.fetch import Fetcher
+from .ingest.fonti import parse_source, title_problem_for
+from .ingest.json_collect import JsonReport, save_json_source
+from .ingest.settings import load_settings
+from .ingest.snapshot import find_saved_event, from_file, load_saved_record
 from .site.build import build_site
 from .site.config import SiteError, load_config
 from .site.verify import verify_site
@@ -604,6 +631,408 @@ def _anteprima(args: argparse.Namespace) -> int:
     return 0
 
 
+def _console_safe(text: str) -> str:
+    encoding = sys.stdout.encoding or "utf-8"
+    return text.encode(encoding, errors="replace").decode(encoding)
+
+
+def _print_candidates(candidates) -> None:
+    if not candidates:
+        print("nessun candidato")
+        return
+    for card in candidates:
+        print(_console_safe(f"- {card.titolo}"))
+        print(_console_safe(f"  url: {card.evento_url}"))
+        if card.luogo:
+            detail = ", ".join(f"{name}={value}" for name, value in card.luogo.items())
+            print(_console_safe(f"  luogo: {detail}"))
+        for occurrence in card.occorrenze:
+            time = occurrence.get("ora_inizio", "")
+            print(_console_safe(f"  {occurrence['data']} {time}".rstrip()))
+
+
+def _raccogli_json(args: argparse.Namespace) -> int:
+    if args.fonte is not None or args.file is not None or args.url is not None:
+        print("wm: --json non si usa insieme a fonte, --file o --url")
+        return 1
+    config = load_config(Path("wikimeet.toml"))
+    settings = load_settings(args.config)
+    source = settings.json_fonti.get(args.json_source)
+    if source is None:
+        print(f"{args.config}: [json_fonti.{args.json_source}] assente")
+        return 1
+    today = args.oggi or _today_for(config)
+    zone = ZoneInfo(config.fuso)
+
+    def now() -> str:
+        return dt.datetime.now(zone).isoformat(timespec="seconds")
+
+    contact = config.email_contatto or config.url_segnalazioni
+    fetcher = Fetcher(
+        settings,
+        f"WikiMeet/0.1 (+{config.url_base}; {contact})",
+        now=now,
+        sleep=time.sleep,
+        monotonic=time.monotonic,
+        max_pages=args.max_pagine,
+    )
+    result = fetcher.get(source.url, kind="json")
+    if result.snapshot is None:
+        print(f"wm: {source.url}: {result.esito}: {result.motivo}")
+        return 1
+    raw = result.snapshot.contenuto
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as error:
+        print(f"wm: {source.url}: JSON non valido: {error}")
+        return 1
+    candidates = ()
+    if args.json_source == "CinemaRex":
+        parsed = parse_cinema_rex(data, today.isoformat())
+        films, showings, candidates = parsed.films, parsed.showings, parsed.candidates
+    else:
+        films = len(data.get("titoli") or [])
+        showings = sum(
+            len(film.get("eventi") or [])
+            for film in data.get("titoli") or []
+            if isinstance(film, dict)
+        )
+    report = JsonReport(
+        nome=args.json_source,
+        url=source.url,
+        url_finale=result.snapshot.url_finale,
+        momento=result.snapshot.momento,
+        stato_http=result.snapshot.stato_http,
+        films=films,
+        showings=showings,
+    )
+    if args.a_secco:
+        print(_console_safe(report.markdown()))
+        _print_candidates(candidates)
+        print("a secco: nessun file scritto")
+        return 0
+    output = args.uscita / args.json_source / today.isoformat()
+    save_json_source(output, raw, report)
+    print(f"film: {films}")
+    print(f"spettacoli: {showings}")
+    print(f"candidati: {len(candidates)}")
+    print(f"rapporto: {output / 'rapporto.md'}")
+    return 0
+
+
+def _raccogli(args: argparse.Namespace) -> int:
+    if args.json_source is not None:
+        return _raccogli_json(args)
+    if args.fonte is None:
+        print("wm: serve una fonte oppure --json NOME")
+        return 1
+    path = args.archivio / "fonti" / f"{args.fonte}.toml"
+    if not path.is_file():
+        print(f"{path}: fonte non trovata")
+        return 1
+    load_source(path)
+    if (args.file is None) == (args.url is None):
+        print("wm: serve --file oppure --url (uno solo)")
+        return 1
+    if args.pagine_evento is not None and not args.pagine_evento.is_dir():
+        print(f"wm: {args.pagine_evento}: cartella non trovata")
+        return 1
+
+    config = load_config(Path("wikimeet.toml"))
+    settings = load_settings(args.config)
+    zone = ZoneInfo(config.fuso)
+
+    def now() -> str:
+        return dt.datetime.now(zone).isoformat(timespec="seconds")
+
+    today = args.oggi or _today_for(config)
+    contact = config.email_contatto or config.url_segnalazioni
+    fetcher = Fetcher(
+        settings,
+        f"WikiMeet/0.1 (+{config.url_base}; {contact})",
+        now=now,
+        sleep=time.sleep,
+        monotonic=time.monotonic,
+        max_pages=args.max_pagine,
+    )
+    if args.file is not None:
+        index = from_file(args.file, now(), args.url_pagina)
+    else:
+        result = fetcher.get(args.url)
+        if result.snapshot is None:
+            print(f"wm: {args.url}: {result.esito}: {result.motivo}")
+            return 1
+        index = result.snapshot
+
+    output = None
+    if not args.a_secco:
+        output = args.uscita / args.fonte / today.isoformat()
+    report = collect(
+        source_id=args.fonte,
+        index=index,
+        settings=settings,
+        fetcher=fetcher,
+        events_folder=args.pagine_evento,
+        output=output,
+        originals=args.originali,
+        moment=now(),
+    )
+    if output is None:
+        print(_console_safe(report.markdown()))
+        print("a secco: nessun file scritto (le richieste di rete elencate sono state fatte)")
+    else:
+        print(f"link alle pagine evento: {report.link_evento}")
+        print(f"pagine salvate: {len(report.salvate)}")
+        print(f"da salvare a mano: {len(report.da_salvare)}")
+        print(f"originali visitate: {len(report.originali)}")
+        print(f"rifiutate o non raggiunte: {len(report.rifiutati)}")
+        print(f"richieste di rete: {len(report.richieste)}")
+        print(f"rapporto: {output / 'rapporto.md'}")
+    return 0
+
+
+def _touches_day(event, day: dt.date) -> bool:
+    target = day.isoformat()
+    for occurrence in event.occorrenze or []:
+        if occurrence.data == target:
+            return True
+    period = event.periodo
+    if period is not None and period.dal <= target <= period.al:
+        return True
+    return False
+
+
+def _print_draft_warnings(event, today: dt.date) -> None:
+    if event.occorrenze and all(item.ora_inizio is None for item in event.occorrenze):
+        print("orario assente: leggere la pagina salvata prima di approvare")
+    if _touches_day(event, today):
+        print("evento di oggi: potrebbe essere già concluso")
+
+
+def _print_outcome_notes(outcome, event, today: dt.date) -> None:
+    for warning in outcome.warnings:
+        print(warning)
+    if outcome.missing:
+        print("campi mancanti: " + ", ".join(outcome.missing))
+    _print_draft_warnings(event, today)
+
+
+def _save_new_draft(archive, args, event, today: dt.date) -> int:
+    existing = [item.event for item in archive.events if item.event is not None]
+    pairs = [
+        pair
+        for pair in find_duplicates([*existing, event])
+        if event.id in (pair.first.id, pair.second.id)
+    ]
+    if pairs:
+        for pair in pairs:
+            other = pair.second if pair.first.id == event.id else pair.first
+            print(f"possibile duplicato con {other.id} «{other.titolo}»: {', '.join(pair.reasons)}")
+        print("bozza non creata: risolvi il duplicato")
+        return 1
+    first = first_date(event)
+    target = args.archivio / "eventi" / first[:4] / f"{event.id}.toml"
+    if target.exists():
+        print(f"{target}: file già presente, non sovrascritto")
+        return 1
+    code = _save_event(archive, target, event, today)
+    if code != 0:
+        return code
+    print("bozza creata; nessuna approvazione")
+    print(target)
+    return 0
+
+
+def _bozza_da_raccolta(args: argparse.Namespace) -> int:
+    today = args.oggi or _today()
+    archive = load_archive(args.archivio)
+    source_path = args.archivio / "fonti" / f"{args.fonte}.toml"
+    if not source_path.is_file():
+        print(f"{source_path}: fonte non trovata")
+        return 1
+    source = load_source(source_path)
+    path = find_saved_event(args.snapshot, args.fonte, args.slug, args.data)
+    record = load_saved_record(path)
+
+    nota = args.nota
+    if nota is None and args.tipo_url == "aggregatore":
+        nota = standard_note(source.nome)
+
+    try:
+        identifier = _new_identifier(archive, args.titolo or draft_title(record))
+        event = build_draft(
+            record,
+            identifier=identifier,
+            source_id=args.fonte,
+            oggi=today.isoformat(),
+            tipo_url=args.tipo_url,
+            nota=nota,
+            titolo=args.titolo,
+        )
+    except DraftError as error:
+        print(f"wm: {path}: {error}")
+        return 1
+
+    if args.a_secco:
+        print(_console_safe(event_to_toml(event)), end="")
+        _print_draft_warnings(event, today)
+        return 0
+
+    _print_draft_warnings(event, today)
+    return _save_new_draft(archive, args, event, today)
+
+
+def _bozza_da_originale(args: argparse.Namespace) -> int:
+    today = args.oggi or _today()
+    archive = load_archive(args.archivio)
+    source_path = args.archivio / "fonti" / f"{args.fonte}.toml"
+    if not source_path.is_file():
+        print(f"{source_path}: fonte non trovata")
+        return 1
+    load_source(source_path)
+    event_path = find_saved_event(args.snapshot, args.fonte, args.slug, args.data)
+    record = load_saved_record(event_path)
+
+    try:
+        chosen = select_original(record)
+        relative = Path(str(chosen.get("file")))
+        original_path = event_path.parents[1] / relative.with_suffix(".json")
+        original = load_saved_record(original_path)
+        identifier = _new_identifier(archive, args.titolo or original_title(original))
+        outcome = build_original_draft(
+            record,
+            original,
+            identifier=identifier,
+            source_id=args.fonte,
+            oggi=today.isoformat(),
+            tipo_url=args.tipo_url,
+            nota=args.nota,
+            titolo=args.titolo,
+        )
+    except DraftError as error:
+        print(f"wm: {event_path}: {error}")
+        return 1
+
+    event = outcome.event
+    _print_outcome_notes(outcome, event, today)
+    if args.a_secco:
+        print(_console_safe(event_to_toml(event)), end="")
+        return 0
+    print(f"fonte: {event.fonte.url}")
+    return _save_new_draft(archive, args, event, today)
+
+
+def _snapshot_folder(root: Path, source_id: str, date: str | None) -> Path | None:
+    base = root / source_id
+    if date is not None:
+        folder = base / date
+        return folder if (folder / "eventi").is_dir() else None
+    if not base.is_dir():
+        return None
+    folders = sorted(
+        path for path in base.iterdir() if path.is_dir() and (path / "eventi").is_dir()
+    )
+    return folders[-1] if folders else None
+
+
+def _bozza_da_fonte(args: argparse.Namespace) -> int:
+    today = args.oggi or _today()
+    archive = load_archive(args.archivio)
+    source_path = args.archivio / "fonti" / f"{args.fonte}.toml"
+    if not source_path.is_file():
+        print(f"{source_path}: fonte non trovata")
+        return 1
+    load_source(source_path)
+    folder = _snapshot_folder(args.snapshot, args.fonte, args.data)
+    if folder is None:
+        print(f"wm: nessuna raccolta salvata per {args.fonte} in {args.snapshot}")
+        return 1
+    paths = sorted((folder / "eventi").glob("*.json"))
+    if args.limite is not None:
+        paths = paths[: args.limite]
+    if not paths:
+        print(f"wm: nessuna pagina evento in {folder / 'eventi'}")
+        return 1
+    pages = [(path.stem, load_saved_record(path)) for path in paths]
+    outcomes = parse_source(args.fonte, pages, today.isoformat())
+    cards = [outcome for outcome in outcomes if outcome.card is not None]
+    if args.titolo is not None and len(cards) != 1:
+        print("wm: --titolo vale solo quando la fonte produce una sola bozza")
+        return 1
+
+    existing = [item.event for item in archive.events if item.event is not None]
+    created: list[str] = []
+    created_events = []
+    refused: list[str] = []
+    warning_lines: list[str] = []
+    for outcome in outcomes:
+        warning_lines.extend(f"{outcome.file}: {warning}" for warning in outcome.warnings)
+        if outcome.card is None:
+            refused.append(f"{outcome.file}: {'; '.join(outcome.reasons)}")
+            continue
+        card = outcome.card
+        title = args.titolo if args.titolo is not None else card.titolo
+        problem = title_problem_for(args.fonte, title)
+        if problem is not None:
+            refused.append(f"{outcome.file}: {problem}: «{title}»")
+            continue
+        identifier = _new_identifier(archive, title)
+        event = make_event(
+            identifier=identifier,
+            titolo=title,
+            fonte_id=args.fonte,
+            url=card.url,
+            tipo_url=card.tipo_url,
+            controllato_il=today.isoformat(),
+            nota=card.nota,
+            luogo=card.luogo,
+            occorrenze=list(card.occorrenze) if card.occorrenze else None,
+            periodo=card.periodo,
+        )
+        pairs = [
+            pair
+            for pair in find_duplicates([*existing, *created_events, event])
+            if event.id in (pair.first.id, pair.second.id)
+        ]
+        if pairs:
+            for pair in pairs:
+                other = pair.second if pair.first.id == event.id else pair.first
+                refused.append(
+                    f"{outcome.file}: possibile duplicato con {other.id} «{other.titolo}»: "
+                    f"{', '.join(pair.reasons)}"
+                )
+            continue
+        _print_draft_warnings(event, today)
+        first = first_date(event)
+        target = args.archivio / "eventi" / first[:4] / f"{event.id}.toml"
+        if target.exists():
+            refused.append(f"{outcome.file}: {target}: file già presente, non sovrascritto")
+            continue
+        if args.a_secco:
+            print(_console_safe(event_to_toml(event)), end="")
+            print()
+            created.append(f"{event.id} (a secco)")
+            created_events.append(event)
+            continue
+        code = _save_event(archive, target, event, today)
+        if code != 0:
+            refused.append(f"{outcome.file}: bozza non valida, non scritta")
+            continue
+        created.append(str(target))
+        created_events.append(event)
+
+    for line in warning_lines:
+        print(_console_safe(f"avviso: {line}"))
+    print(f"create: {len(created)}")
+    for item in created:
+        print(f"- {item}")
+    print(f"rifiutate: {len(refused)}")
+    for item in refused:
+        print(f"- {item}")
+    print(f"avvisi: {len(warning_lines)}")
+    return 0 if created else 1
+
+
 def _run(command: list[str]) -> int:
     print(f"+ {' '.join(command)}")
     return subprocess.run(command, check=False).returncode
@@ -857,6 +1286,155 @@ def build_parser() -> argparse.ArgumentParser:
     anteprima.add_argument("--porta", type=int, default=8000)
     anteprima.set_defaults(func=_anteprima)
 
+    raccogli = subparsers.add_parser(
+        "raccogli",
+        help="salva una pagina elenco, le pagine evento e le pagine originali in data/snapshot",
+    )
+    raccogli.add_argument(
+        "fonte",
+        type=_source_id,
+        nargs="?",
+        default=None,
+        help="id della fonte, nella forma F27",
+    )
+    raccogli.add_argument(
+        "--json",
+        dest="json_source",
+        default=None,
+        help="salva una sorgente JSON configurata in raccolta.toml (per esempio CinemaRex)",
+    )
+    raccogli.add_argument("--file", type=Path, default=None, help="copia salvata a mano")
+    raccogli.add_argument("--url", default=None, help="indirizzo della pagina elenco")
+    raccogli.add_argument("--url-pagina", default=None, help="indirizzo di --file, se non dichiara")
+    raccogli.add_argument(
+        "--pagine-evento",
+        type=Path,
+        default=None,
+        help="cartella con le pagine evento salvate a mano",
+    )
+    raccogli.add_argument("--originali", type=int, default=1, help="originali da visitare")
+    raccogli.add_argument("--max-pagine", type=int, default=30, help="tetto di pagine in rete")
+    raccogli.add_argument("--uscita", type=Path, default=Path("data/snapshot"))
+    raccogli.add_argument("--config", type=Path, default=Path("raccolta.toml"))
+    raccogli.add_argument(
+        "--a-secco",
+        action="store_true",
+        help="non scrive file; le richieste di rete avvengono comunque",
+    )
+    _add_common(raccogli)
+    raccogli.set_defaults(func=_raccogli)
+
+    bozza = subparsers.add_parser(
+        "bozza-da-raccolta",
+        help="crea una bozza dai dati strutturati di un evento già salvato",
+    )
+    bozza.add_argument("fonte", type=_source_id, help="id della fonte, nella forma F27")
+    bozza.add_argument("slug", help="nome del file JSON salvato, senza estensione")
+    bozza.add_argument(
+        "--data",
+        type=_date,
+        default=None,
+        help="giorno della raccolta in forma AAAA-MM-GG (predefinito: la più recente)",
+    )
+    bozza.add_argument(
+        "--tipo-url",
+        choices=["organizzatore", "sede", "aggregatore"],
+        default="aggregatore",
+        help="tipo di pagina della fonte (predefinito: aggregatore)",
+    )
+    bozza.add_argument(
+        "--nota",
+        default=None,
+        help="nota pubblica; obbligatoria per l'aggregatore, altrimenti quella standard",
+    )
+    bozza.add_argument(
+        "--titolo",
+        default=None,
+        help="titolo vero dell'evento, quando quello della pagina è un titolo di giornale",
+    )
+    bozza.add_argument(
+        "--snapshot",
+        type=Path,
+        default=Path("data/snapshot"),
+        help="cartella della raccolta (predefinita: data/snapshot)",
+    )
+    bozza.add_argument(
+        "--a-secco",
+        action="store_true",
+        help="stampa la bozza senza scriverla",
+    )
+    _add_common(bozza)
+    bozza.set_defaults(func=_bozza_da_raccolta)
+
+    originale = subparsers.add_parser(
+        "bozza-da-originale",
+        help="crea una bozza dalla pagina dell'organizzatore già salvata",
+    )
+    originale.add_argument("fonte", type=_source_id, help="id della fonte, nella forma F27")
+    originale.add_argument("slug", help="nome del file JSON dell'evento, senza estensione")
+    originale.add_argument(
+        "--data",
+        type=_date,
+        default=None,
+        help="giorno della raccolta in forma AAAA-MM-GG (predefinito: la più recente)",
+    )
+    originale.add_argument(
+        "--tipo-url",
+        choices=["organizzatore", "sede"],
+        default="organizzatore",
+        help="tipo di pagina (predefinito: organizzatore)",
+    )
+    originale.add_argument("--nota", default=None, help="nota pubblica facoltativa")
+    originale.add_argument(
+        "--titolo",
+        default=None,
+        help="titolo vero dell'evento, quando quello della pagina non va bene",
+    )
+    originale.add_argument(
+        "--snapshot",
+        type=Path,
+        default=Path("data/snapshot"),
+        help="cartella della raccolta (predefinita: data/snapshot)",
+    )
+    originale.add_argument(
+        "--a-secco",
+        action="store_true",
+        help="stampa la bozza senza scriverla",
+    )
+    _add_common(originale)
+    originale.set_defaults(func=_bozza_da_originale)
+
+    fonte = subparsers.add_parser(
+        "bozza-da-fonte",
+        help="crea bozze dalle pagine salvate di una fonte (F01, F05, F10, F11)",
+    )
+    fonte.add_argument("fonte", type=_source_id, help="id della fonte, nella forma F01")
+    fonte.add_argument(
+        "--data",
+        type=_date,
+        default=None,
+        help="giorno della raccolta in forma AAAA-MM-GG (predefinito: la più recente)",
+    )
+    fonte.add_argument("--limite", type=int, default=None, help="numero massimo di pagine lette")
+    fonte.add_argument(
+        "--titolo",
+        default=None,
+        help="titolo vero, quando la fonte produce una sola bozza",
+    )
+    fonte.add_argument(
+        "--snapshot",
+        type=Path,
+        default=Path("data/snapshot"),
+        help="cartella della raccolta (predefinita: data/snapshot)",
+    )
+    fonte.add_argument(
+        "--a-secco",
+        action="store_true",
+        help="stampa le bozze senza scriverle",
+    )
+    _add_common(fonte)
+    fonte.set_defaults(func=_bozza_da_fonte)
+
     verifica = subparsers.add_parser(
         "verifica", help="esegue ruff, pytest e la validazione dell'archivio"
     )
@@ -879,6 +1457,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wm: {error}")
         return 1
     except SiteError as error:
+        print(f"wm: {error}")
+        return 1
+    except IngestError as error:
         print(f"wm: {error}")
         return 1
     except ValidationError as error:

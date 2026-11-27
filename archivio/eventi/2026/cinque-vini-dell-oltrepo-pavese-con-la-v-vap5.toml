@@ -1,0 +1,23 @@
+schema = 1
+id = "cinque-vini-dell-oltrepo-pavese-con-la-v-vap5"
+tipo = "ufficiale"
+titolo = "Cinque vini dell'Oltrepò Pavese con la vignaiola Stefania: la degustazione di Cà del Gè all'Enoteca Evino di Selvazzano"
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Evino l'Enoteca"
+indirizzo = "Via Spalato, 6, Selvazzano Dentro,"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/degustazione-evino-selvazzano-ca-del-ge-27-novembre-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+stato = "confermato"

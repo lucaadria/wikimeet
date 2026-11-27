@@ -1,0 +1,41 @@
+schema = 1
+id = "look-back-kore-eda-hirokazu-giappone-202-ayd6"
+tipo = "ufficiale"
+titolo = "LOOK BACK – Kore’eda Hirokazu # Giappone 2026 (100′)"
+
+[luogo]
+nome = "cinema Lux"
+indirizzo = "via Cavallotti,9"
+comune = "Padova"
+
+[fonte]
+id = "F11"
+url = "https://www.movieconnection.it/proiezione/look-back-koreeda-hirokazu-giappone-2026-100/2026-11-27/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+ora_inizio = "16:30"
+ora_fine = "18:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-28"
+ora_inizio = "20:45"
+ora_fine = "23:00"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o3"
+data = "2026-11-29"
+ora_inizio = "18:00"
+ora_fine = "20:00"
+stato = "confermato"

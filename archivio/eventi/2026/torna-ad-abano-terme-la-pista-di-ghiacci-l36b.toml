@@ -1,0 +1,23 @@
+schema = 1
+id = "torna-ad-abano-terme-la-pista-di-ghiacci-l36b"
+tipo = "ufficiale"
+titolo = "Torna ad Abano Terme la pista di ghiaccio al coperto: si pattina anche con la pioggia"
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Thermal Forum"
+indirizzo = "Via Alessandro Volta, 31, Abano Terme,"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/pista-ghiaccio-abano-thermal-forum-28-novembre-10-gennaio-2027.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-28"
+stato = "confermato"

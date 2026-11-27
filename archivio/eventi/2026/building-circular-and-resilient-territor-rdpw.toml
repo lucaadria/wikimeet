@@ -1,0 +1,26 @@
+schema = 1
+id = "building-circular-and-resilient-territor-rdpw"
+tipo = "ufficiale"
+titolo = "Building Circular and Resilient Territorial Health Systems in Europe"
+
+[luogo]
+nome = "Sala Elettra, Palazzo della Salute"
+indirizzo = "via San Francesco, 90 - Padova"
+comune = "Padova"
+
+[fonte]
+id = "F05"
+url = "https://www.unipd.it/events/building-circular-and-resilient-territorial-health-systems-europe"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+ora_inizio = "08:30"
+stato = "confermato"

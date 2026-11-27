@@ -1,0 +1,56 @@
+schema = 1
+id = "il-rumore-delle-cose-nuove-iciu"
+tipo = "ufficiale"
+titolo = "Il rumore delle cose nuove"
+
+[luogo]
+nome = "Cinema Porto Astra"
+indirizzo = "Via Santa Maria Assunta, 20"
+comune = "Padova"
+
+[fonte]
+id = "F10"
+url = "https://portoastra.it/film/il-rumore-delle-cose-nuove/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+ora_inizio = "19:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-11-28"
+ora_inizio = "14:50"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o3"
+data = "2026-11-28"
+ora_inizio = "19:35"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o4"
+data = "2026-11-29"
+ora_inizio = "14:30"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o5"
+data = "2026-11-29"
+ora_inizio = "19:10"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o6"
+data = "2026-12-02"
+ora_inizio = "19:30"
+stato = "confermato"

@@ -1,0 +1,23 @@
+schema = 1
+id = "incontro-sangue-e-urina-a-padova-con-vis-drew"
+tipo = "ufficiale"
+titolo = "Incontro “Sangue e Urina” a Padova con visite urologiche e test del PSA gratuiti"
+nota = "Informazione da PadovaOggi – Eventi; pagina dell'organizzatore non disponibile."
+
+[luogo]
+nome = "Exforo"
+indirizzo = "Prato della Valle, 70a, Padova, Città Giardino"
+
+[fonte]
+id = "F27"
+url = "https://www.padovaoggi.it/eventi/incontro-padova-sangue-urina-28-novembre-2026.html"
+tipo_url = "aggregatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "bozza"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-28"
+stato = "confermato"

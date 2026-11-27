@@ -86,3 +86,66 @@ Gli esempi con la barra rovesciata a fine riga valgono per bash. In PowerShell s
 ## Duplicati
 
 `uv run wm duplicati` elenca le coppie sospette: stessa data e stesso URL, oppure titolo uguale dopo la normalizzazione, oppure stessa ora e stesso luogo. Non unisce nulla: la decisione è del curatore.
+
+## Raccogliere le pagine di una fonte
+
+`wm raccogli` salva in `data/snapshot/<fonte>/<data>/` (solo sul tuo PC, non nel repository) la pagina elenco, le pagine evento e, per ognuna, la pagina originale dell'organizzatore. Non crea bozze e non interpreta date o luoghi: serve a guardare e a preparare il lavoro.
+
+```
+uv run wm raccogli F02 --url https://www.turismopadova.it/eventi/ --max-pagine 5
+uv run wm raccogli F27 --file pagina-elenco.html --pagine-evento cartella-delle-pagine
+```
+
+- **Fonti solo manuali** (`[domini] solo_manuale` in `raccolta.toml`): lo strumento non le contatta mai. Salvi tu le pagine dal browser («Salva pagina con nome»), e lo strumento le legge dai file, riconoscendole dall'indirizzo che dichiarano (`canonical`). Se manca una pagina evento, il rapporto la elenca in «Da salvare a mano».
+- **Altri siti:** recupero in rete con le regole del progetto: `robots.txt` rispettato, almeno 5 secondi fra due richieste allo stesso sito, tetto di pagine con `--max-pagine`.
+- **Frasi da escludere:** si aggiungono in `raccolta.toml` (`[escludi] frasi`, oppure `escludi` della singola fonte). Se una frase compare in una pagina, il blocco più piccolo che la contiene (paragrafo, voce di elenco, riquadro) esce dal testo e dai link salvati. La copia `.html` resta intatta, così puoi rifare l'estrazione.
+- **Come controllare:** apri `rapporto.md` (che cosa è stato salvato, rifiutato, da salvare a mano, quali richieste di rete sono state fatte, quanti blocchi ha tolto ogni frase) e, per una pagina evento, il suo `.json`: `candidati_originale` mostra i link considerati con punteggio e motivo.
+- `--a-secco` non scrive file ma stampa il rapporto; le richieste di rete avvengono comunque.
+
+## Bozze dagli eventi salvati
+
+`wm bozza-da-raccolta` legge un evento già salvato dalla raccolta e crea una bozza copiando solo i fatti presenti nei dati strutturati: titolo, data, ora, nome e indirizzo del luogo, comune e link. Non inventa valori: se un dato manca, il campo resta assente.
+
+```
+uv run wm bozza-da-raccolta F27 degustazione-evino-selvazzano-ca-del-ge-27-novembre-2026 --oggi 2026-11-27
+uv run wm bozza-da-raccolta F27 <slug> --data 2026-11-27 --a-secco
+```
+
+- Si usa per l'aggregatore quando la pagina dell'organizzatore non è leggibile (ADR-19): `tipo_url = "aggregatore"` e nota di provenienza automatica (massimo 160 caratteri).
+- Se una pagina dell'organizzatore è stata letta, il comando rifiuta perché quella pagina va usata come fonte.
+- Rifiuta gli eventi già trascorsi e le bozze sospette duplicate; non approva e non sovrascrive mai una scheda esistente.
+- Se il titolo è un titolo di giornale (oltre 140 caratteri, oppure con una separazione «testo: sottotitolo»), il comando si ferma e chiede `--titolo "..."`.
+
+`wm bozza-da-originale` legge la pagina dell'organizzatore già salvata dalla raccolta e ne ricava una bozza. Non fa richieste di rete e non approva.
+
+```
+uv run wm bozza-da-originale F27 <slug> --data 2026-11-27
+uv run wm bozza-da-originale F27 <slug> --data 2026-11-27 --a-secco --titolo "Titolo vero"
+```
+
+- Prende la pagina originale con il punteggio più alto; a parità si ferma e le elenca.
+- Usa i dati strutturati `Event` se ci sono, altrimenti solo le etichette della pagina («Quando», «Dove», «Ore») e le date scritte per esteso.
+- Confronta la data con quella dell'aggregatore: se non coincidono si ferma e le mostra entrambe.
+- Un campo ambiguo resta assente e viene elencato nei «campi mancanti»; se manca l'orario lo ricorda prima dell'approvazione.
+- Pagine di biglietteria o social (Eventbrite, Facebook, …) non sono ammesse come fonte.
+
+## Bozze da una fonte salvata
+
+`wm bozza-da-fonte` legge le pagine già salvate di una fonte (F01, F05, F10, F11) e crea le bozze che il suo parser riconosce. Non fa richieste di rete e non approva.
+
+```
+uv run wm bozza-da-fonte F11 --oggi 2026-11-27
+uv run wm bozza-da-fonte F01 --data 2026-11-27 --a-secco --limite 20
+```
+
+- **F11:** una scheda per film, una occorrenza per proiezione futura.
+- **F01:** date con giorno della settimana; l'anno si ricava solo dal giorno (mai dal titolo o dall'URL). Le occorrenze passate si scartano.
+- **F05:** data dalla etichetta «GIORNO», orario da «ORARIO», luogo da «LUOGO».
+- **F10:** crea occorrenze solo se il blocco «ORARI» lega ogni riga di orari a una data; altrimenti rifiuta il film con «date degli orari non leggibili».
+- Rifiuta date non leggibili, titoli di giornale (tranne F11), eventi passati e duplicati; non sovrascrive mai una scheda esistente.
+
+Il JSON del Cinema Rex si salva con `wm raccogli --json CinemaRex` (indirizzo in `raccolta.toml`, `[json_fonti.CinemaRex]`); con `--a-secco` stampa i candidati senza scrivere.
+
+```
+uv run wm raccogli --json CinemaRex --oggi 2026-11-27 --a-secco
+```

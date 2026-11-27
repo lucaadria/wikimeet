@@ -1,0 +1,26 @@
+schema = 1
+id = "beata-beatrice-d-este-nell-ottavo-centen-3sav"
+tipo = "ufficiale"
+titolo = "Beata Beatrice d’Este nell’ottavo centenario della morte (1226-2026)"
+
+[luogo]
+nome = "Collegio Sacro di Palazzo Vescovile"
+indirizzo = "piazza Duomo, 12 - Padova"
+comune = "Padova"
+
+[fonte]
+id = "F05"
+url = "https://www.unipd.it/events/beata-beatrice-deste-nellottavo-centenario-della-morte-1226-2026"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-27"
+ora_inizio = "09:30"
+stato = "confermato"

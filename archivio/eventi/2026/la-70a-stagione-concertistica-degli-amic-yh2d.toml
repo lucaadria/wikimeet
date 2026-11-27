@@ -1,0 +1,108 @@
+schema = 1
+id = "la-70a-stagione-concertistica-degli-amic-yh2d"
+tipo = "ufficiale"
+titolo = "La 70a stagione concertistica degli Amici della Musica di Padova"
+
+[luogo]
+nome = "Auditorium Pollini"
+
+[fonte]
+id = "F01"
+url = "https://padovacultura.padovanet.it/it/attivita-culturali/amici-della-musica-di-padova-15"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "luca"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-12-01"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o2"
+data = "2026-12-15"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o3"
+data = "2026-12-21"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o4"
+data = "2027-01-12"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o5"
+data = "2027-01-22"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o6"
+data = "2027-02-02"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o7"
+data = "2027-02-09"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o8"
+data = "2027-02-17"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o9"
+data = "2027-02-22"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o10"
+data = "2027-03-02"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o11"
+data = "2027-03-16"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o12"
+data = "2027-03-26"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o13"
+data = "2027-04-06"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o14"
+data = "2027-04-13"
+ora_inizio = "20:15"
+stato = "confermato"
+
+[[occorrenze]]
+id = "o15"
+data = "2027-04-19"
+ora_inizio = "20:15"
+stato = "confermato"

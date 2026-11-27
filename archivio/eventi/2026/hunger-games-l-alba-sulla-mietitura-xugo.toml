@@ -2,6 +2,7 @@ schema = 1
 id = "hunger-games-l-alba-sulla-mietitura-xugo"
 tipo = "ufficiale"
 titolo = "Hunger Games – L’alba sulla mietitura"
+categoria = "cinema"
 
 [luogo]
 nome = "Cinema Porto Astra"

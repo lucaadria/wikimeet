@@ -65,6 +65,71 @@ def test_build_creates_every_page(tmp_path: Path):
     assert verify_site(output) == []
 
 
+def _set_category(archive: Path, identifier: str, category: str) -> None:
+    path = archive / "eventi" / "2026" / f"{identifier}.toml"
+    event = load_event(path)
+    event.categoria = category
+    write_event(path, event)
+
+
+def test_type_filter_builds_a_static_page_for_each_type(tmp_path: Path):
+    archive = _copy_archive(tmp_path)
+    _set_category(archive, "artifacts-e5f6", "musica")
+    _set_category(archive, "alcesti-m5n6", "teatro")
+
+    output = tmp_path / "site"
+    _build(output, archive)
+    home = (output / "index.html").read_text(encoding="utf-8")
+
+    assert 'class="filtro"' in home
+    assert "Tipo di evento" in home
+    assert 'href="./tipi/musica/"' in home
+    assert 'href="./tipi/teatro/"' in home
+    assert 'href="./tutti/"' in home
+    assert 'href="./tipi/cinema/"' not in home
+
+    tutti = (output / "tutti" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../tutti/" aria-current="page"' in tutti
+
+    musica = (output / "tipi" / "musica" / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Musica</h1>" in musica
+    assert "Artifacts" in musica
+    assert "Alcesti" not in musica
+    assert 'href="../../tutti/"' in musica
+    assert 'href="../../tipi/musica/" aria-current="page"' in musica
+
+    teatro = (output / "tipi" / "teatro" / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Teatro</h1>" in teatro
+    assert "Alcesti" in teatro
+    assert "Mostre, rassegne e periodi" in teatro
+    assert "Artifacts" not in teatro
+    assert 'href="../../tipi/teatro/" aria-current="page"' in teatro
+
+    assert verify_site(output) == []
+
+
+def test_type_filter_is_hidden_without_categorised_events(tmp_path: Path):
+    output = tmp_path / "site"
+    _build(output)
+    home = (output / "index.html").read_text(encoding="utf-8")
+    assert 'class="filtro"' not in home
+    assert not (output / "tipi").exists()
+
+
+def test_type_filter_ignores_unpublished_events(tmp_path: Path):
+    archive = _copy_archive(tmp_path)
+    _set_category(archive, "artifacts-e5f6", "musica")
+    _set_category(archive, "le-piante-non-sono-animali-verdi-bozza-s3t4", "cinema")
+
+    output = tmp_path / "site"
+    _build(output, archive)
+    home = (output / "index.html").read_text(encoding="utf-8")
+
+    assert 'href="./tipi/musica/"' in home
+    assert 'href="./tipi/cinema/"' not in home
+    assert not (output / "tipi" / "cinema").exists()
+
+
 def test_home_excludes_past_draft_and_unpublishable(tmp_path: Path):
     home = _home(tmp_path)
     assert "Minnie e Moskowitz" not in home

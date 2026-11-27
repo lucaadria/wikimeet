@@ -2,6 +2,7 @@ schema = 1
 id = "scrooge-e-gli-spiriti-del-natale-udhh"
 tipo = "ufficiale"
 titolo = "Scrooge e gli spiriti del Natale"
+categoria = "cinema"
 
 [luogo]
 nome = "Cinema Porto Astra"

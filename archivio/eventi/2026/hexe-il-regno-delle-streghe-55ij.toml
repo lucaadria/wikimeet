@@ -2,6 +2,7 @@ schema = 1
 id = "hexe-il-regno-delle-streghe-55ij"
 tipo = "ufficiale"
 titolo = "Hexe – Il Regno delle Streghe"
+categoria = "cinema"
 nota = "Ingresso 6,50 €"
 
 [luogo]

@@ -70,6 +70,12 @@ class Giorno:
     voci: list[Voce]
 
 
+@dataclass(frozen=True)
+class Tipo:
+    id: str
+    etichetta: str
+
+
 def format_day(value: str) -> str:
     date = dt.date.fromisoformat(value)
     return f"{WEEKDAYS[date.weekday()].capitalize()} {date.day} {MONTHS[date.month - 1]}"
@@ -267,6 +273,12 @@ def build_site(
     categorie = {category.id: category.etichetta for category in archive.categories}
 
     items = published_items(archive, oggi)
+    presenti = {item.event.categoria for item in items if item.event.categoria is not None}
+    tipi = [
+        Tipo(id=category.id, etichetta=category.etichetta)
+        for category in archive.categories
+        if category.id in presenti
+    ]
     occurrence_items = [item for item in items if item.occurrence is not None]
     period_items = [item for item in items if item.period is not None]
     occurrence_voci = [_voce(item, categorie, fonti_nomi) for item in occurrence_items]
@@ -286,6 +298,7 @@ def build_site(
         "revision_date": revision,
         "revision_human": format_date(revision),
         "piede": footer,
+        "tipi": tipi,
     }
     pages_with_events = bool(items)
     list_warning = warning if pages_with_events else ""
@@ -329,6 +342,7 @@ def build_site(
         warning=list_warning,
         giorni=home_days,
         periodi=period_voci,
+        corrente="",
         oggi_anchor=anchor(today),
         domani_anchor=anchor(tomorrow),
         settimana_anchor=week_anchor,
@@ -344,7 +358,26 @@ def build_site(
         warning=list_warning,
         giorni=all_days,
         periodi=period_voci,
+        corrente="tutti",
     )
+
+    for tipo in tipi:
+        tipo_items = [item for item in items if item.event.categoria == tipo.id]
+        tipo_occurrences = [item for item in tipo_items if item.occurrence is not None]
+        tipo_periods = [item for item in tipo_items if item.period is not None]
+        tipo_voci = [_voce(item, categorie, fonti_nomi) for item in tipo_occurrences]
+        render(
+            "tutti.html",
+            output / "tipi" / tipo.id / "index.html",
+            **common,
+            root="../..",
+            page_title=tipo.etichetta,
+            heading=tipo.etichetta,
+            warning=list_warning,
+            giorni=_group_days(tipo_voci, oggi),
+            periodi=[_voce(item, categorie, fonti_nomi) for item in tipo_periods],
+            corrente=tipo.id,
+        )
 
     public_sources = sorted(
         (source for source in sources.values() if is_publishable(source)),

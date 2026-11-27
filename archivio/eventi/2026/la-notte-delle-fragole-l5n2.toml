@@ -2,6 +2,7 @@ schema = 1
 id = "la-notte-delle-fragole-l5n2"
 tipo = "ufficiale"
 titolo = "La notte delle fragole"
+categoria = "cinema"
 nota = "Ingresso 6,50 €"
 
 [luogo]

@@ -2,6 +2,7 @@ schema = 1
 id = "look-back-kore-eda-hirokazu-giappone-202-ayd6"
 tipo = "ufficiale"
 titolo = "LOOK BACK – Kore’eda Hirokazu # Giappone 2026 (100′)"
+categoria = "cinema"
 
 [luogo]
 nome = "cinema Lux"

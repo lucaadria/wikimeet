@@ -2,6 +2,7 @@ schema = 1
 id = "il-rumore-delle-cose-nuove-iciu"
 tipo = "ufficiale"
 titolo = "Il rumore delle cose nuove"
+categoria = "cinema"
 
 [luogo]
 nome = "Cinema Porto Astra"

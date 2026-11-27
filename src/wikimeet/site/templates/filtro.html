@@ -1,0 +1,13 @@
+{% macro filtro(tipi, corrente, root) %}
+{% if tipi %}
+<nav class="filtro" aria-label="Filtra per tipo di evento">
+  <p class="filtro-etichetta">Tipo di evento</p>
+  <ul>
+    <li><a href="{{ root }}/tutti/"{% if corrente == "tutti" %} aria-current="page"{% endif %}>Tutti</a></li>
+    {% for tipo in tipi %}
+    <li><a href="{{ root }}/tipi/{{ tipo.id }}/"{% if corrente == tipo.id %} aria-current="page"{% endif %}>{{ tipo.etichetta }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% endmacro %}

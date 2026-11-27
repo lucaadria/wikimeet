@@ -2,6 +2,7 @@ schema = 1
 id = "l-essere-amato-7bej"
 tipo = "ufficiale"
 titolo = "L’essere amato"
+categoria = "cinema"
 
 [luogo]
 nome = "Cinema Porto Astra"

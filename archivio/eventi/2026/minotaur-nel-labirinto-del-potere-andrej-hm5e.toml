@@ -2,6 +2,7 @@ schema = 1
 id = "minotaur-nel-labirinto-del-potere-andrej-hm5e"
 tipo = "ufficiale"
 titolo = "MINOTAUR – NEL LABIRINTO DEL POTERE – Andrej Petrovič Zvjagincev # Fra, Lett, Ger 2026 (135′)"
+categoria = "cinema"
 
 [luogo]
 nome = "cinema Lux"

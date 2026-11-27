@@ -1,4 +1,6 @@
 {% import "voce.html" as v %}
+{% import "filtro.html" as f %}
+{{ f.filtro(tipi, corrente, root) }}
 {% for giorno in giorni %}
 <section aria-labelledby="giorno-{{ giorno.data }}">
   <h2 id="giorno-{{ giorno.data }}"><time class="data-evento" datetime="{{ giorno.data }}">{{ giorno.titolo }}</time></h2>

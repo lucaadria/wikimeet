@@ -2,6 +2,7 @@ schema = 1
 id = "minnie-e-moskowitz-k7qd"
 tipo = "ufficiale"
 titolo = "Minnie e Moskowitz, versione originale sottotitolata"
+categoria = "cinema"
 
 [luogo]
 nome = "Cinema Lux"

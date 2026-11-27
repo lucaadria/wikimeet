@@ -2,6 +2,7 @@ schema = 1
 id = "ti-presento-i-fotter-zaja"
 tipo = "ufficiale"
 titolo = "Ti presento i Fotter"
+categoria = "cinema"
 nota = "Ingresso 6,50 €"
 
 [luogo]

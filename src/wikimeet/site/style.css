@@ -150,6 +150,43 @@ h2 {
   font-weight: 600;
 }
 
+.filtro {
+  margin: 0 0 0.5rem;
+}
+
+.filtro-etichetta {
+  margin: 0 0 0.35rem;
+  color: var(--tenue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.filtro ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+
+.filtro a {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.filtro a[aria-current="page"] {
+  background: var(--accento-chiaro);
+  border-color: var(--accento);
+  color: var(--testo);
+  font-weight: 700;
+}
+
 .vuoto {
   color: var(--tenue);
   margin: 0.75rem 0 0;
@@ -241,6 +278,7 @@ h2 {
 @media print {
   .testata nav,
   .giorni,
+  .filtro,
   .salta {
     display: none;
   }

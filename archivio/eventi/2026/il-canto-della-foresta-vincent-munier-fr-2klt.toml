@@ -2,6 +2,7 @@ schema = 1
 id = "il-canto-della-foresta-vincent-munier-fr-2klt"
 tipo = "ufficiale"
 titolo = "IL CANTO DELLA FORESTA – Vincent Munier # Francia 2025 (95′)"
+categoria = "cinema"
 
 [luogo]
 nome = "cinema Lux"

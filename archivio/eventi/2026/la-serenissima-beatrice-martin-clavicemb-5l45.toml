@@ -1,0 +1,26 @@
+schema = 1
+id = "la-serenissima-beatrice-martin-clavicemb-5l45"
+tipo = "ufficiale"
+titolo = "La Serenissima – Béatrice Martin, clavicembalo"
+categoria = "musica"
+
+[luogo]
+nome = "Auditorium Cesare Pollini"
+comune = "Padova"
+
+[fonte]
+id = "F27"
+url = "https://www.amicimusicapadova.org/evento/la-serenissima/"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-12-01"
+ora_inizio = "20:15"
+stato = "confermato"

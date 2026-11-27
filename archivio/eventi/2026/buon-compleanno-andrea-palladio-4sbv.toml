@@ -1,0 +1,27 @@
+schema = 1
+id = "buon-compleanno-andrea-palladio-4sbv"
+tipo = "ufficiale"
+titolo = "Buon compleanno Andrea Palladio"
+categoria = "musica"
+nota = "Ingresso a offerta libera e consapevole."
+
+[luogo]
+nome = "Auditorium Gianni Malatesta (MuCE)"
+comune = "Galzignano Terme"
+
+[fonte]
+id = "F27"
+url = "https://www.arteuganea.net/eventi/2026-buon-compleanno-andrea-palladio"
+tipo_url = "organizzatore"
+controllato_il = "2026-11-27"
+
+[revisione]
+stato = "approvato"
+da = "claude"
+il = "2026-11-27"
+
+[[occorrenze]]
+id = "o1"
+data = "2026-11-28"
+ora_inizio = "20:30"
+stato = "confermato"
